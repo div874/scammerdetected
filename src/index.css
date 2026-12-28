@@ -1,17 +1,17 @@
 :root {
-  --bg: #0b0f17;
-  --surface: #121826;
-  --surface-2: #192234;
-  --surface-hover: #1f2a40;
-  --border: rgba(148, 163, 184, 0.16);
-  --border-strong: rgba(148, 163, 184, 0.28);
-  --text: #f1f5f9;
-  --text-muted: #94a3b8;
-  --text-dim: #64748b;
+  --bg: #000000;
+  --surface: rgba(10, 10, 12, 0.68);
+  --surface-2: rgba(22, 22, 26, 0.8);
+  --surface-hover: rgba(36, 36, 40, 0.88);
+  --border: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --text: #fafafa;
+  --text-muted: #a1a1aa;
+  --text-dim: #71717a;
 
-  --primary: #3b82f6;
-  --primary-hover: #2563eb;
-  --primary-soft: rgba(59, 130, 246, 0.14);
+  --primary: #ffffff;
+  --primary-hover: #e4e4e7;
+  --primary-soft: rgba(255, 255, 255, 0.1);
 
   --danger: #ef4444;
   --danger-hover: #dc2626;
@@ -28,7 +28,7 @@
 
   --radius: 14px;
   --radius-sm: 10px;
-  --shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
+  --shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
 }
 
 * {
@@ -39,10 +39,7 @@
 
 body {
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  background:
-    radial-gradient(circle at 15% 10%, rgba(59, 130, 246, 0.12), transparent 40%),
-    radial-gradient(circle at 85% 20%, rgba(16, 185, 129, 0.08), transparent 35%),
-    var(--bg);
+  background: #000000;
   color: var(--text);
   min-height: 100vh;
   line-height: 1.5;
@@ -98,7 +95,8 @@ select {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--primary), #6366f1);
+  background: linear-gradient(135deg, #27272a, #09090b);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   display: grid;
   place-items: center;
   color: #fff;
@@ -215,7 +213,7 @@ select {
 
 .btn-primary {
   background: var(--primary);
-  color: #fff;
+  color: #09090b;
 }
 
 .btn-primary:hover:not(:disabled) {
@@ -329,7 +327,7 @@ select {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(11, 15, 23, 0.85);
+  background: rgba(0, 0, 0, 0.65);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -422,8 +420,8 @@ select {
 
 .nav-tab.active {
   background: var(--primary-soft);
-  border-color: rgba(59, 130, 246, 0.45);
-  color: #93c5fd;
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #ffffff;
 }
 
 .quick-cta-group {
@@ -436,10 +434,11 @@ select {
 /* Search Hero */
 .card {
   background: var(--surface);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 24px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 .search-hero {
@@ -734,6 +733,7 @@ select {
 
 .stat-card {
   background: var(--surface);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 16px 18px;
@@ -834,8 +834,9 @@ select {
   gap: 12px;
   padding: 11px 16px;
   border-radius: 12px;
-  background: linear-gradient(90deg, rgba(59, 130, 246, 0.16), rgba(99, 102, 241, 0.12));
-  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
   margin-bottom: 18px;
   flex-wrap: wrap;
 }
@@ -864,9 +865,9 @@ select {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  background: rgba(59, 130, 246, 0.2);
-  color: #93c5fd;
-  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: #e4e4e7;
+  border: 1px solid rgba(255, 255, 255, 0.22);
 }
 
 .promo-pill.ad {
@@ -881,7 +882,7 @@ select {
   gap: 5px;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #93c5fd;
+  color: #e4e4e7;
   text-decoration: none;
 }
 
@@ -897,10 +898,8 @@ select {
 .square-box {
   aspect-ratio: 1 / 1;
   width: 100%;
-  background:
-    radial-gradient(circle at 90% 10%, rgba(245, 158, 11, 0.14), transparent 45%),
-    radial-gradient(circle at 10% 90%, rgba(59, 130, 246, 0.14), transparent 45%),
-    var(--surface);
+  background: var(--surface);
+  backdrop-filter: blur(12px);
   border: 1px solid var(--border-strong);
   border-radius: 18px;
   padding: 18px;
@@ -908,7 +907,7 @@ select {
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
 }
 
 @media (max-width: 900px) {

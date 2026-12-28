@@ -278,7 +278,7 @@ export default function App() {
                 <div className="stat-card">
                   <div
                     className="stat-icon"
-                    style={{ background: 'var(--primary-soft)', color: '#93c5fd' }}
+                    style={{ background: 'var(--primary-soft)', color: '#e4e4e7' }}
                   >
                     <ShieldCheck size={20} />
                   </div>
