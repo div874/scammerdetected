@@ -198,7 +198,13 @@ export default function SearchSection({
               <div className="result-phone">{searchResult.displayTitle}</div>
               <div className="result-sub">
                 {searchResult.isScammer
-                  ? `Found ${searchResult.scammerRecord.reports.length} scam report(s) on record. Exercise extreme caution.`
+                  ? (() => {
+                      const reporterCount = new Set(
+                        searchResult.scammerRecord.reports.map((r) => r.reportedBy)
+                      ).size;
+                      const reportCount = searchResult.scammerRecord.reports.length;
+                      return `${reporterCount} ${reporterCount === 1 ? 'person has' : 'people have'} reported them (${reportCount} ${reportCount === 1 ? 'report' : 'reports'}). Exercise extreme caution.`;
+                    })()
                   : 'No scam reports found in the scammers list.'}
               </div>
             </div>
@@ -245,15 +251,32 @@ export default function SearchSection({
             </div>
           )}
 
-          {/* Vouch summary bar */}
+          {/* Vouch & Report summary bar */}
           <div className="vouch-summary-bar">
-            <div className="vouch-count-pill">
-              <Users size={17} style={{ color: 'var(--success)' }} />
-              <span>
-                {searchResult.vouchCount === 1
-                  ? '1 person vouches for them'
-                  : `${searchResult.vouchCount} people vouch for them`}
-              </span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16, flexWrap: 'wrap' }}>
+              {searchResult.isScammer && (
+                <div className="vouch-count-pill">
+                  <AlertTriangle size={17} style={{ color: 'var(--danger)' }} />
+                  <span>
+                    {(() => {
+                      const reporterCount = new Set(
+                        searchResult.scammerRecord.reports.map((r) => r.reportedBy)
+                      ).size;
+                      return reporterCount === 1
+                        ? '1 person reported them'
+                        : `${reporterCount} people reported them`;
+                    })()}
+                  </span>
+                </div>
+              )}
+              <div className="vouch-count-pill">
+                <Users size={17} style={{ color: 'var(--success)' }} />
+                <span>
+                  {searchResult.vouchCount === 1
+                    ? '1 person vouches for them'
+                    : `${searchResult.vouchCount} people vouch for them`}
+                </span>
+              </div>
             </div>
             <button
               type="button"

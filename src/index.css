@@ -777,10 +777,6 @@ select {
   border: 1px solid var(--border);
 }
 
-.report-item {
-  border-left: 3px solid var(--danger);
-}
-
 .item-top {
   display: flex;
   align-items: center;
