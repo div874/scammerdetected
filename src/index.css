@@ -1258,21 +1258,16 @@ select {
   .nav-tabs {
     order: 2;
     width: 100%;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    padding-bottom: 2px;
-  }
-
-  .nav-tabs::-webkit-scrollbar {
-    display: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
   }
 
   .nav-tab {
-    flex: 0 0 auto;
-    padding: 7px 11px;
-    font-size: 0.8rem;
+    flex: 0 1 auto;
+    padding: 6px 10px;
+    font-size: 0.76rem;
+    gap: 5px;
   }
 
   .topbar-actions {

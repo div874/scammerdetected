@@ -53,6 +53,7 @@ export default function App() {
   const [vouchModalPhone, setVouchModalPhone] = useState(null); // string | null
   const [reportModalPhone, setReportModalPhone] = useState(null); // string | null
   const [showProfileModal, setShowProfileModal] = useState(false);
+  const [showLoginModal, setShowLoginModal] = useState(false);
   const [showTutorial, setShowTutorial] = useState(() => {
     try {
       return !localStorage.getItem('trustcheck_tutorial_seen_v1');
@@ -118,29 +119,22 @@ export default function App() {
     setBanner('Demo data has been reset to defaults.');
   };
 
-  if (!user) {
-    return (
-      <LoginScreen
-        onLogin={(loggedInUser) => {
-          setUser(loggedInUser);
-          syncData();
-        }}
-      />
-    );
-  }
-
-  const userVouchesCount = vouches.filter((v) => {
-    const myPhone = normalizePhone(user.phone);
-    const myName = (user.name || '').trim().toLowerCase();
-    return (
-      (myPhone && normalizePhone(v.targetPhone) === myPhone) ||
-      (myName && (v.targetName || '').trim().toLowerCase() === myName)
-    );
-  }).length;
-  const userReportsCount = scammers.reduce(
-    (sum, s) => sum + s.reports.filter((r) => r.reportedBy === user.phone).length,
-    0
-  );
+  const userVouchesCount = user
+    ? vouches.filter((v) => {
+        const myPhone = normalizePhone(user.phone);
+        const myName = (user.name || '').trim().toLowerCase();
+        return (
+          (myPhone && normalizePhone(v.targetPhone) === myPhone) ||
+          (myName && (v.targetName || '').trim().toLowerCase() === myName)
+        );
+      }).length
+    : 0;
+  const userReportsCount = user
+    ? scammers.reduce(
+        (sum, s) => sum + s.reports.filter((r) => r.reportedBy === user.phone).length,
+        0
+      )
+    : 0;
 
   return (
     <div className="app-shell">
@@ -186,15 +180,27 @@ export default function App() {
             <button
               type="button"
               className={`nav-tab ${activeTab === 'vouches' ? 'active' : ''}`}
-              onClick={() => setActiveTab('vouches')}
+              onClick={() => {
+                if (!user) {
+                  setShowLoginModal(true);
+                  return;
+                }
+                setActiveTab('vouches');
+              }}
             >
               <Users size={15} />
-              View Vouches ({userVouchesCount})
+              View Vouches{user ? ` (${userVouchesCount})` : ''}
             </button>
             <button
               type="button"
               className="nav-tab"
-              onClick={() => setVouchModalPhone(searchResult?.phone || '')}
+              onClick={() => {
+                if (!user) {
+                  setShowLoginModal(true);
+                  return;
+                }
+                setVouchModalPhone(searchResult?.phone || '');
+              }}
             >
               <PlusCircle size={15} style={{ color: 'var(--success)' }} />
               Add Vouches
@@ -202,7 +208,13 @@ export default function App() {
             <button
               type="button"
               className="nav-tab"
-              onClick={() => setReportModalPhone(searchResult?.phone || '')}
+              onClick={() => {
+                if (!user) {
+                  setShowLoginModal(true);
+                  return;
+                }
+                setReportModalPhone(searchResult?.phone || '');
+              }}
             >
               <ShieldAlert size={15} style={{ color: 'var(--danger)' }} />
               Report Scammer
@@ -238,15 +250,25 @@ export default function App() {
               <HelpCircle size={15} />
               Guide
             </button>
-            <button
-              type="button"
-              className="user-pill profile-trigger"
-              onClick={() => setShowProfileModal(true)}
-              title="Manage profile"
-            >
-              <User size={14} />
-              <span>{user.name && user.name !== user.phone ? user.name : user.phone}</span>
-            </button>
+            {user ? (
+              <button
+                type="button"
+                className="user-pill profile-trigger"
+                onClick={() => setShowProfileModal(true)}
+                title="Manage profile"
+              >
+                <User size={14} />
+                <span>{user.name && user.name !== user.phone ? user.name : user.phone}</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => setShowLoginModal(true)}
+              >
+                Login
+              </button>
+            )}
           </div>
         </div>
       </header>
@@ -268,6 +290,7 @@ export default function App() {
             onSearch={handleSearch}
             onRefreshSearch={(phone) => syncData(phone)}
             onOpenReportModal={(phone) => setReportModalPhone(phone)}
+            onRequireLogin={() => setShowLoginModal(true)}
           />
         ) : activeTab === 'admin' && isAdmin ? (
           <AdminPage
@@ -306,7 +329,19 @@ export default function App() {
 
       {showTutorial && <TutorialModal onClose={dismissTutorial} />}
 
-      {showProfileModal && (
+      {showLoginModal && !user && (
+        <LoginScreen
+          isModal
+          onClose={() => setShowLoginModal(false)}
+          onLogin={(loggedInUser) => {
+            setUser(loggedInUser);
+            setShowLoginModal(false);
+            syncData();
+          }}
+        />
+      )}
+
+      {showProfileModal && user && (
         <ProfileModal
           currentUser={user}
           vouchesCount={userVouchesCount}

@@ -20,6 +20,7 @@ export default function SearchSection({
   onSearch,
   onRefreshSearch,
   onOpenReportModal,
+  onRequireLogin,
 }) {
   const [showVouches, setShowVouches] = useState(false);
   const [showDealDoneForm, setShowDealDoneForm] = useState(false);
@@ -52,12 +53,17 @@ export default function SearchSection({
     onSearch(queryVal);
   };
 
-  const userAlreadyVouched =
-    searchResult?.vouches?.some((v) => v.vouchedBy === currentUser.phone) ?? false;
+  const userAlreadyVouched = currentUser
+    ? (searchResult?.vouches?.some((v) => v.vouchedBy === currentUser.phone) ?? false)
+    : false;
 
   const handleConfirmDealDone = (e) => {
     e.preventDefault();
     if (!searchResult) return;
+    if (!currentUser) {
+      onRequireLogin?.();
+      return;
+    }
 
     const res = addVouch({
       rawTargetPhone: searchResult.phone || searchResult.name,
@@ -225,6 +231,10 @@ export default function SearchSection({
                   className="btn btn-success btn-sm"
                   disabled={userAlreadyVouched}
                   onClick={() => {
+                    if (!currentUser) {
+                      onRequireLogin?.();
+                      return;
+                    }
                     setVouchFeedback(null);
                     setShowDealDoneForm((prev) => !prev);
                   }}
@@ -237,7 +247,13 @@ export default function SearchSection({
               <button
                 type="button"
                 className="btn btn-danger btn-sm"
-                onClick={() => onOpenReportModal(searchResult.phone)}
+                onClick={() => {
+                  if (!currentUser) {
+                    onRequireLogin?.();
+                    return;
+                  }
+                  onOpenReportModal(searchResult.phone);
+                }}
               >
                 <Flag size={15} />
                 Report Scammer

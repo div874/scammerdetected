@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { ShieldCheck, Phone, Lock, User, AlertCircle } from 'lucide-react';
+import { ShieldCheck, Phone, Lock, User, AlertCircle, X } from 'lucide-react';
 import { loginWithPhone, registerWithPhone } from '../data/store';
 
-export default function LoginScreen({ onLogin }) {
+export default function LoginScreen({ onLogin, isModal = false, onClose }) {
   const [mode, setMode] = useState('login'); // 'login' | 'register'
   const [phone, setPhone] = useState('');
   const [password, setPassword] = useState('');
@@ -25,8 +25,19 @@ export default function LoginScreen({ onLogin }) {
   };
 
   return (
-    <div className="auth-page">
-      <div className="auth-card">
+    <div className={isModal ? 'modal-backdrop' : 'auth-page'} role={isModal ? 'dialog' : undefined} aria-modal={isModal ? 'true' : undefined}>
+      <div className="auth-card" style={{ position: 'relative' }}>
+        {isModal && onClose && (
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            onClick={onClose}
+            aria-label="Close login"
+            style={{ position: 'absolute', top: 18, right: 18 }}
+          >
+            <X size={18} />
+          </button>
+        )}
         <div className="brand-header">
           <div className="brand-icon">
             <ShieldCheck size={24} />
