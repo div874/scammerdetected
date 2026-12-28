@@ -1,10 +1,12 @@
+import { DEFAULT_SCAMMERS } from './scammersSeed';
+
 const STORAGE_KEYS = {
-  USERS: 'trustcheck_users_v5',
+  USERS: 'trustcheck_users_v7',
   SESSION: 'trustcheck_session_persistent',
-  SCAMMERS: 'trustcheck_scammers_v5',
-  VOUCHES: 'trustcheck_vouches_v5',
-  ANNOUNCEMENTS: 'trustcheck_announcements_v5',
-  ADMIN_COMMENTS: 'trustcheck_admin_comments_v5',
+  SCAMMERS: 'trustcheck_scammers_v6',
+  VOUCHES: 'trustcheck_vouches_v6',
+  ANNOUNCEMENTS: 'trustcheck_announcements_v6',
+  ADMIN_COMMENTS: 'trustcheck_admin_comments_v6',
 };
 
 export const ADMIN_PHONE = '+919800000000';
@@ -24,13 +26,17 @@ export function formatPhoneDisplay(phone) {
   return norm;
 }
 
-export function formatPersonLabel(phoneOrName) {
+export function formatPersonLabel(phoneOrName, explicitName = '') {
   const raw = String(phoneOrName || '').trim();
-  if (!raw) return '';
+  if (!raw) return explicitName || '';
   const parsed = parseIdentifier(raw);
   if (parsed.kind !== 'phone') return raw;
 
   const norm = parsed.value;
+  if (explicitName && explicitName.trim()) {
+    return `${explicitName.trim()} (${norm})`;
+  }
+
   const users = readJson(STORAGE_KEYS.USERS, DEFAULT_USERS);
   const u = users.find((x) => normalizePhone(x.phone) === norm);
   if (u?.name) return `${u.name} (${norm})`;
@@ -38,6 +44,9 @@ export function formatPersonLabel(phoneOrName) {
   const vouches = readJson(STORAGE_KEYS.VOUCHES, DEFAULT_VOUCHES);
   const v = vouches.find((x) => normalizePhone(x.targetPhone) === norm && x.targetName);
   if (v?.targetName) return `${v.targetName} (${norm})`;
+
+  const vBy = vouches.find((x) => normalizePhone(x.vouchedBy) === norm && x.vouchedByName);
+  if (vBy?.vouchedByName) return `${vBy.vouchedByName} (${norm})`;
 
   const scammers = readJson(STORAGE_KEYS.SCAMMERS, DEFAULT_SCAMMERS);
   const s = scammers.find((x) => normalizePhone(x.phone) === norm && x.name);
@@ -64,7 +73,7 @@ const DEFAULT_USERS = [
   {
     phone: '+919800000000',
     password: 'admin1234',
-    name: 'Aarav Sharma (Admin)',
+    name: 'Admin',
     role: 'admin',
     createdAt: '2026-12-01T09:00:00Z',
   },
@@ -75,380 +84,11 @@ const DEFAULT_USERS = [
     role: 'user',
     createdAt: '2026-12-01T10:00:00Z',
   },
-  {
-    phone: '+919820112233',
-    password: 'password123',
-    name: 'Priya Nair',
-    role: 'user',
-    createdAt: '2026-12-02T14:30:00Z',
-  },
-  {
-    phone: '+919911002233',
-    password: 'password123',
-    name: 'Kabir Malhotra',
-    role: 'user',
-    createdAt: '2026-12-03T11:15:00Z',
-  },
-  {
-    phone: '+919855667788',
-    password: 'password123',
-    name: 'Devansh Patel',
-    role: 'user',
-    createdAt: '2026-12-04T08:45:00Z',
-  },
-  {
-    phone: '+919833112244',
-    password: 'password123',
-    name: 'Dev Kapoor',
-    role: 'user',
-    createdAt: '2026-12-05T12:10:00Z',
-  },
-  {
-    phone: '+919819223344',
-    password: 'password123',
-    name: 'Ananya Iyer',
-    role: 'user',
-    createdAt: '2026-12-06T09:20:00Z',
-  },
-  {
-    phone: '+919845001122',
-    password: 'password123',
-    name: 'Siddharth Rao',
-    role: 'user',
-    createdAt: '2026-12-07T16:40:00Z',
-  },
-  {
-    phone: '+919867334455',
-    password: 'password123',
-    name: 'Meera Deshmukh',
-    role: 'user',
-    createdAt: '2026-12-08T13:05:00Z',
-  },
-  {
-    phone: '+919810998877',
-    password: 'password123',
-    name: 'Arjun Khanna',
-    role: 'user',
-    createdAt: '2026-12-09T15:50:00Z',
-  },
-  {
-    phone: '+919871223399',
-    password: 'password123',
-    name: 'Neha Kulkarni',
-    role: 'user',
-    createdAt: '2026-12-10T10:30:00Z',
-  },
-  {
-    phone: '+919890112255',
-    password: 'password123',
-    name: 'Rohan Joshi',
-    role: 'user',
-    createdAt: '2026-12-11T17:15:00Z',
-  },
-  {
-    phone: '+919823445566',
-    password: 'password123',
-    name: 'Ishaan Chatterjee',
-    role: 'user',
-    createdAt: '2026-12-12T11:00:00Z',
-  },
-  {
-    phone: '+919818776655',
-    password: 'password123',
-    name: 'Aarav Mehta',
-    role: 'user',
-    createdAt: '2026-12-13T14:10:00Z',
-  },
-  {
-    phone: '+919826554433',
-    password: 'password123',
-    name: 'Tanvi Agarwal',
-    role: 'user',
-    createdAt: '2026-12-14T18:00:00Z',
-  },
-  {
-    phone: '+919879887766',
-    password: 'password123',
-    name: 'Karan Bansal',
-    role: 'user',
-    createdAt: '2026-12-15T19:25:00Z',
-  },
 ];
 
-const DEFAULT_SCAMMERS = [
-  {
-    id: 'scam-1',
-    phone: '+919811223344',
-    name: 'Dev Singh',
-    reports: [
-      {
-        id: 'rep-1',
-        reportedBy: '+919822334455',
-        category: 'Payment Fraud',
-        note: 'Took UPI advance for concert tickets and blocked immediately after payment.',
-        createdAt: '2026-12-18T14:22:00Z',
-      },
-      {
-        id: 'rep-2',
-        reportedBy: '+919833445566',
-        category: 'Fake Listing',
-        note: 'Sent edited BookMyShow PDF screenshot for IPL cricket tickets.',
-        createdAt: '2026-12-22T09:15:00Z',
-      },
-    ],
-  },
-  {
-    id: 'scam-2',
-    phone: '+919765432109',
-    name: 'Vikram Mehta',
-    reports: [
-      {
-        id: 'rep-3',
-        reportedBy: '+919844556677',
-        category: 'Impersonation',
-        note: 'Impersonated event organizer and asked for OTP verification.',
-        createdAt: '2026-12-24T17:40:00Z',
-      },
-    ],
-  },
-];
+const DEFAULT_VOUCHES = [];
 
-const DEFAULT_VOUCHES = [
-  {
-    id: 'vouch-1',
-    targetPhone: '+919820112233',
-    targetName: 'Priya Nair',
-    vouchedBy: '+919810223344',
-    dealType: 'Concert Tickets',
-    dealSource: 'WhatsApp Group',
-    paymentMethod: 'UPI',
-    whatsappGroup: 'Mumbai Concert Passes',
-    note: 'Genuine passes transferred on time, smooth UPI deal with Priya.',
-    createdAt: '2026-12-15T11:30:00Z',
-  },
-  {
-    id: 'vouch-2',
-    targetPhone: '+919820112233',
-    targetName: 'Priya Nair',
-    vouchedBy: '+919899887766',
-    dealType: 'Cricket Tickets',
-    dealSource: 'WhatsApp Group',
-    paymentMethod: 'UPI',
-    whatsappGroup: 'Wankhede Ticket Exchange',
-    note: 'Hand-to-hand physical tickets delivered before match.',
-    createdAt: '2026-12-20T16:05:00Z',
-  },
-  {
-    id: 'vouch-3',
-    targetPhone: '+919911002233',
-    targetName: 'Kabir Malhotra',
-    vouchedBy: '+919877665544',
-    dealType: 'Movie Tickets',
-    dealSource: 'WhatsApp Group',
-    paymentMethod: 'UPI',
-    whatsappGroup: 'Delhi NCR IMAX Deals',
-    note: 'Fast QR transfer for IMAX seats. Trusted seller.',
-    createdAt: '2026-12-25T13:10:00Z',
-  },
-  {
-    id: 'vouch-4',
-    targetPhone: '+919833112244',
-    targetName: 'Dev Kapoor',
-    vouchedBy: '+919876543210',
-    dealType: 'Concert Tickets',
-    dealSource: 'WhatsApp Group',
-    paymentMethod: 'UPI',
-    whatsappGroup: 'Bangalore Live Events',
-    note: 'Instant QR pass transfer, super smooth.',
-    createdAt: '2026-12-26T10:20:00Z',
-  },
-  {
-    id: 'vouch-5',
-    targetPhone: '+919819223344',
-    targetName: 'Ananya Iyer',
-    vouchedBy: '+919820112233',
-    dealType: 'Concert Tickets',
-    dealSource: 'WhatsApp Group',
-    paymentMethod: 'UPI',
-    whatsappGroup: 'Mumbai Concert Passes',
-    note: 'Transferred 2 VIP passes immediately after UPI.',
-    createdAt: '2026-12-21T15:10:00Z',
-  },
-  {
-    id: 'vouch-6',
-    targetPhone: '+919845001122',
-    targetName: 'Siddharth Rao',
-    vouchedBy: '+919833112244',
-    dealType: 'Cricket Tickets',
-    dealSource: 'WhatsApp Group',
-    paymentMethod: 'Cash',
-    whatsappGroup: 'Chinnaswamy Match Deals',
-    note: 'Met at stadium gate for physical tickets. Genuine.',
-    createdAt: '2026-12-22T18:45:00Z',
-  },
-  {
-    id: 'vouch-7',
-    targetPhone: '+919867334455',
-    targetName: 'Meera Deshmukh',
-    vouchedBy: '+919819223344',
-    dealType: 'Movie Tickets',
-    dealSource: 'WhatsApp Group',
-    paymentMethod: 'UPI',
-    whatsappGroup: 'Pune Movie Buffs',
-    note: 'Booked 4 IMAX tickets with card discount, fast QR.',
-    createdAt: '2026-12-23T12:30:00Z',
-  },
-  {
-    id: 'vouch-8',
-    targetPhone: '+919810998877',
-    targetName: 'Arjun Khanna',
-    vouchedBy: '+919911002233',
-    dealType: 'Cricket Tickets',
-    dealSource: 'Telegram',
-    paymentMethod: 'UPI',
-    whatsappGroup: 'Delhi Cricket Exchange',
-    note: 'Legit Kotla match passes, smooth handover.',
-    createdAt: '2026-12-24T11:00:00Z',
-  },
-  {
-    id: 'vouch-9',
-    targetPhone: '+919871223399',
-    targetName: 'Neha Kulkarni',
-    vouchedBy: '+919867334455',
-    dealType: 'Other Offers and Deals',
-    dealSource: 'WhatsApp Group',
-    paymentMethod: 'UPI',
-    whatsappGroup: 'Verified Deals India',
-    note: 'Great deal on festival vouchers, instant code.',
-    createdAt: '2026-12-25T16:20:00Z',
-  },
-  {
-    id: 'vouch-10',
-    targetPhone: '+919890112255',
-    targetName: 'Rohan Joshi',
-    vouchedBy: '+919845001122',
-    dealType: 'Concert Tickets',
-    dealSource: 'WhatsApp Group',
-    paymentMethod: 'Bank Transfer',
-    whatsappGroup: 'Sunburn & Live Passes',
-    note: 'Verified wrist bands handed over in person.',
-    createdAt: '2026-12-26T14:00:00Z',
-  },
-  {
-    id: 'vouch-11',
-    targetPhone: '+919823445566',
-    targetName: 'Ishaan Chatterjee',
-    vouchedBy: '+919810998877',
-    dealType: 'Cricket Tickets',
-    dealSource: 'WhatsApp Group',
-    paymentMethod: 'UPI',
-    whatsappGroup: 'Eden Gardens Tickets',
-    note: 'Smooth deal for ODI tickets.',
-    createdAt: '2026-12-27T09:30:00Z',
-  },
-  {
-    id: 'vouch-12',
-    targetPhone: '+919818776655',
-    targetName: 'Aarav Mehta',
-    vouchedBy: '+919871223399',
-    dealType: 'Movie Tickets',
-    dealSource: 'Instagram',
-    paymentMethod: 'UPI',
-    whatsappGroup: 'Mumbai IMAX Deals',
-    note: 'Quick ticket booking, zero hassle.',
-    createdAt: '2026-12-27T19:15:00Z',
-  },
-  {
-    id: 'vouch-13',
-    targetPhone: '+919826554433',
-    targetName: 'Tanvi Agarwal',
-    vouchedBy: '+919890112255',
-    dealType: 'Other Offers and Deals',
-    dealSource: 'WhatsApp Group',
-    paymentMethod: 'UPI',
-    whatsappGroup: 'Verified Deals India',
-    note: 'Reliable and polite, completed deal in 5 mins.',
-    createdAt: '2026-12-28T11:40:00Z',
-  },
-  {
-    id: 'vouch-14',
-    targetPhone: '+919879887766',
-    targetName: 'Karan Bansal',
-    vouchedBy: '+919823445566',
-    dealType: 'Concert Tickets',
-    dealSource: 'Direct / Referral',
-    paymentMethod: 'UPI',
-    whatsappGroup: 'NCR Events & Passes',
-    note: 'Trusted seller, delivered passes before showtime.',
-    createdAt: '2026-12-28T15:05:00Z',
-  },
-  {
-    id: 'vouch-15',
-    targetPhone: '+919876543210',
-    targetName: 'Rohan Verma',
-    vouchedBy: '+919820112233',
-    dealType: 'Concert Tickets',
-    dealSource: 'WhatsApp Group',
-    paymentMethod: 'UPI',
-    whatsappGroup: 'Mumbai Concert Passes',
-    note: 'Smooth past deal with Rohan, fast payment.',
-    createdAt: '2026-12-27T10:00:00Z',
-  },
-  {
-    id: 'vouch-16',
-    targetPhone: '+919876543210',
-    targetName: 'Rohan Verma',
-    vouchedBy: '+919833112244',
-    dealType: 'Cricket Tickets',
-    dealSource: 'WhatsApp Group',
-    paymentMethod: 'UPI',
-    whatsappGroup: 'Chinnaswamy Match Deals',
-    note: 'Trusted buyer/seller, dealt before.',
-    createdAt: '2026-12-27T14:20:00Z',
-  },
-  {
-    id: 'vouch-17',
-    targetPhone: '+919876543210',
-    targetName: 'Rohan Verma',
-    vouchedBy: '+919911002233',
-    dealType: 'Movie Tickets',
-    dealSource: 'WhatsApp Group',
-    paymentMethod: 'UPI',
-    whatsappGroup: 'Delhi NCR IMAX Deals',
-    note: 'Reliable deal partner.',
-    createdAt: '2026-12-28T09:10:00Z',
-  },
-];
-
-const DEFAULT_ANNOUNCEMENTS = [
-  {
-    id: 'promo-1',
-    type: 'announcement',
-    title: 'Stay Alert for Holiday Phishing',
-    body: 'Never share OTP codes or send advance deposits to unverified numbers. Always check TrustCheck first.',
-    ctaLabel: 'Safety Tips',
-    ctaUrl: '#safety',
-    createdAt: '2026-12-28T09:00:00Z',
-  },
-  {
-    id: 'promo-2',
-    type: 'ad',
-    title: 'SafeEscrow P2P Protection',
-    body: 'Hold funds securely until both sides confirm Deal Done. Zero fraud risk for marketplace trades.',
-    ctaLabel: 'Learn More',
-    ctaUrl: '#escrow',
-    createdAt: '2026-12-27T12:00:00Z',
-  },
-  {
-    id: 'promo-3',
-    type: 'announcement',
-    title: 'Community Vouches Live',
-    body: 'Completed a smooth deal? Click "Deal Done - Vouch for this" after searching to help others trust good sellers.',
-    ctaLabel: '',
-    ctaUrl: '',
-    createdAt: '2026-12-26T15:30:00Z',
-  },
-];
+const DEFAULT_ANNOUNCEMENTS = [];
 
 function readJson(key, fallback) {
   try {
@@ -916,6 +556,105 @@ export function addSelfVouch({
 
   writeJson(STORAGE_KEYS.VOUCHES, [newVouch, ...vouches]);
   return { ok: true, vouch: newVouch, target: myPhone };
+}
+
+export function parseVouchListText(rawText) {
+  const lines = String(rawText || '')
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean);
+
+  const entries = [];
+  for (const line of lines) {
+    const phoneMatch = line.match(/(\+?\d[\d\s-]{6,}\d)/);
+    let phone = '';
+    let name = line;
+
+    if (phoneMatch) {
+      const candidate = normalizePhone(phoneMatch[1]);
+      if (candidate.replace(/\D/g, '').length >= 7) {
+        phone = candidate;
+        name = line
+          .replace(phoneMatch[0], ' ')
+          .replace(/^[\s,|:\-–—]+|[\s,|:\-–—]+$/g, '')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+      }
+    }
+
+    if (phone || name.length >= 2) {
+      entries.push({ phone, name });
+    }
+  }
+  return entries;
+}
+
+export function addBulkSelfVouches({
+  currentUser,
+  rawListText,
+  dealType,
+  dealSource,
+  paymentMethod,
+  whatsappGroup,
+  note,
+}) {
+  ensureSeedData();
+  const entries = parseVouchListText(rawListText);
+  if (entries.length === 0) {
+    return {
+      ok: false,
+      error: 'Enter at least one line with a name and/or phone number (e.g. Amit Patel +919810223344).',
+    };
+  }
+
+  const myPhone = normalizePhone(currentUser?.phone);
+  const vouches = getVouches();
+  const created = [];
+  let skipped = 0;
+
+  for (let i = 0; i < entries.length; i++) {
+    const { phone, name } = entries[i];
+    if (phone && phone === myPhone) {
+      skipped++;
+      continue;
+    }
+
+    const voucherKey = phone || name;
+    const duplicate = [...created, ...vouches].some((v) => {
+      if (normalizePhone(v.targetPhone) !== myPhone) return false;
+      if (phone) return normalizePhone(v.vouchedBy) === phone;
+      return (v.vouchedBy || '').toLowerCase() === name.toLowerCase();
+    });
+
+    if (duplicate) {
+      skipped++;
+      continue;
+    }
+
+    created.push({
+      id: `vouch-${Date.now()}-${i}`,
+      targetPhone: myPhone,
+      targetName: currentUser?.name && currentUser.name !== myPhone ? currentUser.name : '',
+      vouchedBy: voucherKey,
+      vouchedByName: name || '',
+      dealType: dealType || 'Concert Tickets',
+      dealSource: dealSource || 'WhatsApp Group',
+      paymentMethod: paymentMethod || 'UPI',
+      whatsappGroup: whatsappGroup?.trim() || '',
+      note: note?.trim() || 'Past deal completed smoothly.',
+      createdAt: new Date().toISOString(),
+    });
+  }
+
+  if (created.length === 0) {
+    return {
+      ok: false,
+      error: 'All entries in the list were duplicates or your own number.',
+    };
+  }
+
+  writeJson(STORAGE_KEYS.VOUCHES, [...created, ...vouches]);
+  return { ok: true, addedCount: created.length, skippedCount: skipped, target: myPhone };
 }
 
 export function getAnnouncements() {

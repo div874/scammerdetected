@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ShieldCheck, Phone, Lock, User, AlertCircle, Sparkles } from 'lucide-react';
+import { ShieldCheck, Phone, Lock, User, AlertCircle } from 'lucide-react';
 import { loginWithPhone, registerWithPhone } from '../data/store';
 
 export default function LoginScreen({ onLogin }) {
@@ -22,13 +22,6 @@ export default function LoginScreen({ onLogin }) {
       return;
     }
     onLogin(res.user);
-  };
-
-  const fillDemo = () => {
-    setMode('login');
-    setPhone('+919876543210');
-    setPassword('password123');
-    setError('');
   };
 
   return (
@@ -138,14 +131,6 @@ export default function LoginScreen({ onLogin }) {
             {mode === 'login' ? 'Login with Phone Number' : 'Create Account & Continue'}
           </button>
         </form>
-
-        <div className="demo-box">
-          <span>Demo: <strong className="mono">+919876543210</strong> / <strong className="mono">password123</strong></span>
-          <button type="button" className="btn btn-secondary btn-sm" onClick={fillDemo}>
-            <Sparkles size={14} />
-            Fill Demo
-          </button>
-        </div>
       </div>
     </div>
   );

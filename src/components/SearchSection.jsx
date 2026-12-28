@@ -438,7 +438,7 @@ export default function SearchSection({
                   <div key={v.id} className="vouch-item">
                     <div className="item-top">
                       <span className="item-meta">
-                        Vouched by {formatPersonLabel(v.vouchedBy)} •{' '}
+                        Vouched by {formatPersonLabel(v.vouchedBy, v.vouchedByName)} •{' '}
                         {new Date(v.createdAt).toLocaleDateString()}
                       </span>
                     </div>

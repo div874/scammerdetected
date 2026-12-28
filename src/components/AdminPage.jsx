@@ -10,6 +10,7 @@ import {
   Lock,
   Handshake,
   AlertCircle,
+  Search,
 } from 'lucide-react';
 import {
   addScammerReport,
@@ -36,9 +37,11 @@ export default function AdminPage({
 }) {
   const [section, setSection] = useState('numbers'); // 'numbers' | 'announcements' | 'users'
   const [feedback, setFeedback] = useState(null);
+  const [recordFilter, setRecordFilter] = useState('');
 
   // Add Scammer form
   const [scamPhone, setScamPhone] = useState('');
+  const [scamName, setScamName] = useState('');
   const [scamCategory, setScamCategory] = useState('Payment Fraud');
   const [scamNote, setScamNote] = useState('');
 
@@ -66,12 +69,14 @@ export default function AdminPage({
     e.preventDefault();
     const res = addScammerReport({
       rawPhone: scamPhone,
+      targetName: scamName,
       reportedBy: currentUser.phone,
       category: scamCategory,
       note: scamNote,
     });
     if (!res.ok) return notify('danger', res.error);
     setScamPhone('');
+    setScamName('');
     setScamNote('');
     notify('success', `Added ${res.phone} to scammers list.`);
   };
@@ -213,17 +218,27 @@ export default function AdminPage({
             <form className="card" onSubmit={handleAddScammer}>
               <h3 className="admin-card-title">
                 <ShieldAlert size={17} style={{ color: 'var(--danger)' }} />
-                Add Scammer Number
+                Add Scammer
               </h3>
               <div className="form-group">
-                <label className="form-label">Phone Number</label>
+                <label className="form-label">Phone Number or Name</label>
                 <input
-                  type="tel"
-                  className="input-field mono"
-                  placeholder="+919811223344"
+                  type="text"
+                  className="input-field"
+                  placeholder="+919811223344 or Dev Singh"
                   value={scamPhone}
                   onChange={(e) => setScamPhone(e.target.value)}
                   required
+                />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Full Name (optional if entered above)</label>
+                <input
+                  type="text"
+                  className="input-field"
+                  placeholder="e.g. Dev Singh"
+                  value={scamName}
+                  onChange={(e) => setScamName(e.target.value)}
                 />
               </div>
               <div className="form-group">
@@ -259,14 +274,14 @@ export default function AdminPage({
             <form className="card" onSubmit={handleAddComment}>
               <h3 className="admin-card-title">
                 <MessageSquarePlus size={17} style={{ color: '#c4b5fd' }} />
-                Add Comment to Number
+                Add Comment to Person
               </h3>
               <div className="form-group">
-                <label className="form-label">Phone Number</label>
+                <label className="form-label">Phone Number or Name</label>
                 <input
-                  type="tel"
-                  className="input-field mono"
-                  placeholder="+919820112233"
+                  type="text"
+                  className="input-field"
+                  placeholder="+919820112233 or Priya Nair"
                   value={commentPhone}
                   onChange={(e) => setCommentPhone(e.target.value)}
                   required
@@ -292,14 +307,14 @@ export default function AdminPage({
             <form className="card" onSubmit={handleAddVouch}>
               <h3 className="admin-card-title">
                 <Handshake size={17} style={{ color: 'var(--success)' }} />
-                Add Vouch to Number
+                Add Vouch
               </h3>
               <div className="form-group">
-                <label className="form-label">Phone Number</label>
+                <label className="form-label">Phone Number or Name</label>
                 <input
-                  type="tel"
-                  className="input-field mono"
-                  placeholder="+919820112233"
+                  type="text"
+                  className="input-field"
+                  placeholder="+919820112233 or Priya Nair"
                   value={vouchPhone}
                   onChange={(e) => setVouchPhone(e.target.value)}
                   required
@@ -322,73 +337,101 @@ export default function AdminPage({
             </form>
           </div>
 
+          {/* Filter bar */}
+          <div className="card" style={{ padding: '14px 18px' }}>
+            <div className="input-wrap">
+              <Search size={16} className="input-icon" />
+              <input
+                type="text"
+                className="input-field input-with-icon"
+                placeholder="Filter scammers, comments, and vouches by name or phone number..."
+                value={recordFilter}
+                onChange={(e) => setRecordFilter(e.target.value)}
+              />
+            </div>
+          </div>
+
           {/* All Scammer Numbers */}
           <section className="card">
-            <h3 className="admin-card-title">All Scammer Numbers ({scammers.length})</h3>
+            <h3 className="admin-card-title">All Scammers ({scammers.length})</h3>
             {scammers.length === 0 ? (
-              <p className="item-meta">No scammer numbers recorded.</p>
+              <p className="item-meta">No scammer records found.</p>
             ) : (
               <div className="vouches-grid">
-                {scammers.map((s) => (
-                  <div key={s.id} className="vouch-group-card">
-                    <div className="vouch-group-head">
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                        <span className="mono" style={{ fontWeight: 700, fontSize: '1.05rem' }}>
-                          {s.phone}
-                        </span>
-                        <span className="tag danger">{s.reports.length} report(s)</span>
-                      </div>
-                      <div style={{ display: 'flex', gap: 8 }}>
-                        <button
-                          type="button"
-                          className="btn btn-secondary btn-sm"
-                          onClick={() => setCommentPhone(s.phone)}
-                        >
-                          <MessageSquarePlus size={14} />
-                          Comment
-                        </button>
-                        <button
-                          type="button"
-                          className="btn btn-danger btn-sm"
-                          onClick={() => {
-                            removeScammerNumber(s.phone);
-                            notify('success', `Removed ${s.phone} from scammers list.`);
-                          }}
-                        >
-                          <Trash2 size={14} />
-                          Remove Number
-                        </button>
-                      </div>
-                    </div>
-                    <div className="vouch-list" style={{ marginTop: 8 }}>
-                      {s.reports.map((r) => (
-                        <div key={r.id} className="report-item">
-                          <div className="item-top">
-                            <span className="tag danger">{r.category}</span>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                              <span className="item-meta">
-                                By {formatPersonLabel(r.reportedBy)}
-                              </span>
-                              <button
-                                type="button"
-                                className="btn btn-ghost btn-sm"
-                                style={{ padding: '2px 6px', color: '#fca5a5' }}
-                                onClick={() => {
-                                  removeScamReport(s.phone, r.id);
-                                  notify('success', 'Removed scam report.');
-                                }}
-                                title="Delete this report"
-                              >
-                                <Trash2 size={13} />
-                              </button>
-                            </div>
+                {scammers
+                  .filter((s) => {
+                    const q = recordFilter.trim().toLowerCase();
+                    if (!q) return true;
+                    return (
+                      (s.phone || '').toLowerCase().includes(q) ||
+                      (s.name || '').toLowerCase().includes(q) ||
+                      s.reports.some((r) => r.note.toLowerCase().includes(q))
+                    );
+                  })
+                  .map((s) => {
+                    const targetKey = s.phone || s.name;
+                    const display = s.name && s.phone ? `${s.name} (${s.phone})` : s.name || s.phone;
+                    return (
+                      <div key={s.id} className="vouch-group-card">
+                        <div className="vouch-group-head">
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                            <span style={{ fontWeight: 700, fontSize: '1.05rem' }}>
+                              {display}
+                            </span>
+                            <span className="tag danger">{s.reports.length} report(s)</span>
                           </div>
-                          <p className="item-note">{r.note}</p>
+                          <div style={{ display: 'flex', gap: 8 }}>
+                            <button
+                              type="button"
+                              className="btn btn-secondary btn-sm"
+                              onClick={() => setCommentPhone(targetKey)}
+                            >
+                              <MessageSquarePlus size={14} />
+                              Comment
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-danger btn-sm"
+                              onClick={() => {
+                                removeScammerNumber(targetKey);
+                                notify('success', `Removed ${display} from scammers list.`);
+                              }}
+                            >
+                              <Trash2 size={14} />
+                              Remove
+                            </button>
+                          </div>
                         </div>
-                      ))}
-                    </div>
-                  </div>
-                ))}
+                        <div className="vouch-list" style={{ marginTop: 8 }}>
+                          {s.reports.map((r) => (
+                            <div key={r.id} className="report-item">
+                              <div className="item-top">
+                                <span className="tag danger">{r.category}</span>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                                  <span className="item-meta">
+                                    By {formatPersonLabel(r.reportedBy)}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    className="btn btn-ghost btn-sm"
+                                    style={{ padding: '2px 6px', color: '#fca5a5' }}
+                                    onClick={() => {
+                                      removeScamReport(targetKey, r.id);
+                                      notify('success', 'Removed scam report.');
+                                    }}
+                                    title="Delete this report"
+                                  >
+                                    <Trash2 size={13} />
+                                  </button>
+                                </div>
+                              </div>
+                              <p className="item-note">{r.note}</p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    );
+                  })}
               </div>
             )}
           </section>
@@ -433,33 +476,45 @@ export default function AdminPage({
               <p className="item-meta">No vouches recorded.</p>
             ) : (
               <div className="vouch-list" style={{ marginTop: 0 }}>
-                {vouches.map((v) => (
-                  <div key={v.id} className="vouch-item">
-                    <div className="item-top">
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                        <span className="mono" style={{ fontWeight: 700 }}>{v.targetPhone}</span>
-                        <span className="tag success">{v.dealType}</span>
+                {vouches
+                  .filter((v) => {
+                    const q = recordFilter.trim().toLowerCase();
+                    if (!q) return true;
+                    return (
+                      formatPersonLabel(v.targetPhone, v.targetName).toLowerCase().includes(q) ||
+                      formatPersonLabel(v.vouchedBy, v.vouchedByName).toLowerCase().includes(q) ||
+                      v.note.toLowerCase().includes(q)
+                    );
+                  })
+                  .map((v) => (
+                    <div key={v.id} className="vouch-item">
+                      <div className="item-top">
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                          <span style={{ fontWeight: 700 }}>
+                            {formatPersonLabel(v.targetPhone || v.targetName, v.targetName)}
+                          </span>
+                          <span className="tag success">{v.dealType}</span>
+                        </div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <span className="item-meta">
+                            Vouched by {formatPersonLabel(v.vouchedBy, v.vouchedByName)}
+                          </span>
+                          <button
+                            type="button"
+                            className="btn btn-ghost btn-sm"
+                            style={{ padding: '2px 6px', color: '#fca5a5' }}
+                            onClick={() => {
+                              removeVouch(v.id);
+                              notify('success', `Removed vouch for ${v.targetName || v.targetPhone}.`);
+                            }}
+                          >
+                            <Trash2 size={13} />
+                          </button>
+                        </div>
                       </div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                        <span className="item-meta">
-                          Vouched by {formatPersonLabel(v.vouchedBy)}
-                        </span>
-                        <button
-                          type="button"
-                          className="btn btn-ghost btn-sm"
-                          style={{ padding: '2px 6px', color: '#fca5a5' }}
-                          onClick={() => {
-                            removeVouch(v.id);
-                            notify('success', `Removed vouch for ${v.targetPhone}.`);
-                          }}
-                        >
-                          <Trash2 size={13} />
-                        </button>
-                      </div>
+                      <p className="item-note">{v.note}</p>
                     </div>
-                    <p className="item-note">{v.note}</p>
-                  </div>
-                ))}
+                  ))}
               </div>
             )}
           </section>

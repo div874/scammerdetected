@@ -67,7 +67,7 @@ export default function VouchesView({
       ) : (
         <div className="vouch-list" style={{ marginTop: 0 }}>
           {myVouches.map((v) => {
-            const label = formatPersonLabel(v.vouchedBy);
+            const label = formatPersonLabel(v.vouchedBy, v.vouchedByName);
             const match = /^(.*)\s+\(([^)]+)\)$/.exec(label);
             const personName = match ? match[1] : label;
             const personNumber = match ? match[2] : '';
