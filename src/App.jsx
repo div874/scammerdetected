@@ -1,13 +1,10 @@
 import { useState, useEffect } from 'react';
 import {
-  ShieldCheck,
   Search,
   Users,
   PlusCircle,
   ShieldAlert,
-  LogOut,
-  Phone,
-  RotateCcw,
+  User,
   CheckCircle2,
   Lock,
 } from 'lucide-react';
@@ -28,8 +25,9 @@ import LoginScreen from './components/LoginScreen';
 import SearchSection from './components/SearchSection';
 import VouchesView from './components/VouchesView';
 import AdminPage from './components/AdminPage';
+import ProfileModal from './components/ProfileModal';
 import { AddVouchModal, ReportScammerModal } from './components/ActionModals';
-import { TopAnnouncementBanner, SquareAdBox } from './components/AnnouncementAdBox';
+import { BottomAnnouncementButton } from './components/AnnouncementAdBox';
 import MagicRings from './components/MagicRings';
 
 export default function App() {
@@ -50,6 +48,7 @@ export default function App() {
 
   const [vouchModalPhone, setVouchModalPhone] = useState(null); // string | null
   const [reportModalPhone, setReportModalPhone] = useState(null); // string | null
+  const [showProfileModal, setShowProfileModal] = useState(false);
   const [banner, setBanner] = useState(null);
 
   const isAdmin = isAdminUser(user);
@@ -110,7 +109,11 @@ export default function App() {
     );
   }
 
-  const totalScamReports = scammers.reduce((sum, s) => sum + s.reports.length, 0);
+  const userVouchesCount = vouches.filter((v) => v.vouchedBy === user.phone).length;
+  const userReportsCount = scammers.reduce(
+    (sum, s) => sum + s.reports.filter((r) => r.reportedBy === user.phone).length,
+    0
+  );
 
   return (
     <div className="app-shell">
@@ -128,73 +131,42 @@ export default function App() {
           clickBurst={true}
         />
       </div>
+
       <header className="topbar">
         <div className="topbar-inner">
-          <div className="topbar-brand">
-            <div className="brand-icon">
-              <ShieldCheck size={20} />
-            </div>
-            <div>
-              <div className="brand-title" style={{ fontSize: '1.05rem' }}>
-                TrustCheck
-              </div>
-              <div className="brand-subtitle" style={{ fontSize: '0.76rem' }}>
-                Scammer &amp; Vouch Lookup
-              </div>
-            </div>
-          </div>
-
-          <div className="topbar-actions">
-            <span className="user-pill" title="Logged in phone number">
-              <Phone size={14} style={{ color: 'var(--primary)' }} />
-              <span className="mono">{user.phone}</span>
-            </span>
-
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={handleResetDemo}
-              title="Reset sample data"
-            >
-              <RotateCcw size={15} />
-              Reset Data
-            </button>
-
-            <button type="button" className="btn btn-secondary btn-sm" onClick={handleLogout}>
-              <LogOut size={15} />
-              Logout
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <main className="main-content">
-        <TopAnnouncementBanner items={announcements} />
-
-        {banner && (
-          <div className="alert alert-success" role="status">
-            <CheckCircle2 size={18} style={{ flexShrink: 0 }} />
-            <span>{banner}</span>
-          </div>
-        )}
-
-        <div className="nav-bar">
-          <div className="nav-tabs">
+          {/* All navigation & action options moved into top tabs */}
+          <nav className="nav-tabs" aria-label="Main navigation">
             <button
               type="button"
               className={`nav-tab ${activeTab === 'search' ? 'active' : ''}`}
               onClick={() => setActiveTab('search')}
             >
-              <Search size={16} />
-              Search Number
+              <Search size={15} />
+              Search
             </button>
             <button
               type="button"
               className={`nav-tab ${activeTab === 'vouches' ? 'active' : ''}`}
               onClick={() => setActiveTab('vouches')}
             >
-              <Users size={16} />
+              <Users size={15} />
               View Vouches ({vouches.length})
+            </button>
+            <button
+              type="button"
+              className="nav-tab"
+              onClick={() => setVouchModalPhone(searchResult?.phone || '')}
+            >
+              <PlusCircle size={15} style={{ color: 'var(--success)' }} />
+              Add Vouches
+            </button>
+            <button
+              type="button"
+              className="nav-tab"
+              onClick={() => setReportModalPhone(searchResult?.phone || '')}
+            >
+              <ShieldAlert size={15} style={{ color: 'var(--danger)' }} />
+              Report Scammer
             </button>
             {isAdmin && (
               <button
@@ -203,7 +175,11 @@ export default function App() {
                 onClick={() => setActiveTab('admin')}
                 style={
                   activeTab === 'admin'
-                    ? { background: 'rgba(139, 92, 246, 0.16)', borderColor: 'rgba(139, 92, 246, 0.5)', color: '#c4b5fd' }
+                    ? {
+                        background: 'rgba(139, 92, 246, 0.16)',
+                        borderColor: 'rgba(139, 92, 246, 0.5)',
+                        color: '#c4b5fd',
+                      }
                     : undefined
                 }
               >
@@ -211,89 +187,40 @@ export default function App() {
                 Admin
               </button>
             )}
-          </div>
+          </nav>
 
-          <div className="quick-cta-group">
+          <div className="topbar-actions">
             <button
               type="button"
-              className="btn btn-success btn-sm"
-              onClick={() => setVouchModalPhone(searchResult?.phone || '')}
+              className="user-pill profile-trigger"
+              onClick={() => setShowProfileModal(true)}
+              title="Manage profile"
             >
-              <PlusCircle size={16} />
-              Add Vouches
-            </button>
-            <button
-              type="button"
-              className="btn btn-danger btn-sm"
-              onClick={() => setReportModalPhone(searchResult?.phone || '')}
-            >
-              <ShieldAlert size={16} />
-              Report Scammer
+              <User size={14} />
+              <span>{user.name && user.name !== user.phone ? user.name : user.phone}</span>
             </button>
           </div>
         </div>
+      </header>
+
+      <main className="main-content">
+        {banner && (
+          <div className="alert alert-success" role="status">
+            <CheckCircle2 size={18} style={{ flexShrink: 0 }} />
+            <span>{banner}</span>
+          </div>
+        )}
 
         {activeTab === 'search' ? (
-          <div className="dashboard-grid">
-            <div>
-              <SearchSection
-                currentUser={user}
-                searchQuery={searchQuery}
-                setSearchQuery={setSearchQuery}
-                searchResult={searchResult}
-                onSearch={handleSearch}
-                onRefreshSearch={(phone) => syncData(phone)}
-                onOpenReportModal={(phone) => setReportModalPhone(phone)}
-              />
-
-              <div className="stats-row">
-                <div className="stat-card">
-                  <div
-                    className="stat-icon"
-                    style={{ background: 'var(--danger-soft)', color: '#fca5a5' }}
-                  >
-                    <ShieldAlert size={20} />
-                  </div>
-                  <div>
-                    <div className="stat-value">{scammers.length}</div>
-                    <div className="stat-label">
-                      Flagged Numbers ({totalScamReports} reports)
-                    </div>
-                  </div>
-                </div>
-
-                <div className="stat-card">
-                  <div
-                    className="stat-icon"
-                    style={{ background: 'var(--success-soft)', color: '#6ee7b7' }}
-                  >
-                    <Users size={20} />
-                  </div>
-                  <div>
-                    <div className="stat-value">{vouches.length}</div>
-                    <div className="stat-label">Total Community Vouches</div>
-                  </div>
-                </div>
-
-                <div className="stat-card">
-                  <div
-                    className="stat-icon"
-                    style={{ background: 'var(--primary-soft)', color: '#e4e4e7' }}
-                  >
-                    <ShieldCheck size={20} />
-                  </div>
-                  <div>
-                    <div className="stat-value">
-                      {new Set(vouches.map((v) => v.targetPhone)).size}
-                    </div>
-                    <div className="stat-label">Vouched Phone Numbers</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <SquareAdBox items={announcements} onAdded={() => syncData()} canPost={isAdmin} />
-          </div>
+          <SearchSection
+            currentUser={user}
+            searchQuery={searchQuery}
+            setSearchQuery={setSearchQuery}
+            searchResult={searchResult}
+            onSearch={handleSearch}
+            onRefreshSearch={(phone) => syncData(phone)}
+            onOpenReportModal={(phone) => setReportModalPhone(phone)}
+          />
         ) : activeTab === 'admin' && isAdmin ? (
           <AdminPage
             currentUser={user}
@@ -307,11 +234,43 @@ export default function App() {
         ) : (
           <VouchesView
             vouches={vouches}
+            currentUser={user}
+            users={users}
             onOpenAddVouch={(phone) => setVouchModalPhone(phone)}
             onQuickSearch={handleQuickInspect}
           />
         )}
       </main>
+
+      <BottomAnnouncementButton items={announcements} />
+
+      <a
+        href="https://wa.me/"
+        target="_blank"
+        rel="noreferrer"
+        className="whatsapp-fab"
+        aria-label="Open WhatsApp"
+        title="Open WhatsApp"
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true">
+          <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.31-1.65a11.86 11.86 0 0 0 5.75 1.47h.01c6.57 0 11.9-5.33 11.9-11.9 0-3.18-1.24-6.17-3.45-8.44Zm-8.46 18.32h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.52-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.89-9.9 9.89Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z" />
+        </svg>
+      </a>
+
+      {showProfileModal && (
+        <ProfileModal
+          currentUser={user}
+          vouchesCount={userVouchesCount}
+          reportsCount={userReportsCount}
+          onClose={() => setShowProfileModal(false)}
+          onUpdateUser={(updatedUser) => {
+            setUser(updatedUser);
+            syncData();
+          }}
+          onResetDemo={handleResetDemo}
+          onLogout={handleLogout}
+        />
+      )}
 
       {vouchModalPhone !== null && (
         <AddVouchModal

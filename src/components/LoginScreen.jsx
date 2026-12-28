@@ -26,7 +26,7 @@ export default function LoginScreen({ onLogin }) {
 
   const fillDemo = () => {
     setMode('login');
-    setPhone('+15550101234');
+    setPhone('+919876543210');
     setPassword('password123');
     setError('');
   };
@@ -85,7 +85,7 @@ export default function LoginScreen({ onLogin }) {
                 id="auth-phone"
                 type="tel"
                 className="input-field input-with-icon mono"
-                placeholder="+15550101234"
+                placeholder="+919876543210"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 autoComplete="tel"
@@ -97,7 +97,7 @@ export default function LoginScreen({ onLogin }) {
           {mode === 'register' && (
             <div className="form-group">
               <label className="form-label" htmlFor="auth-name">
-                Display Name (optional)
+                Full Name *
               </label>
               <div className="input-wrap">
                 <User size={16} className="input-icon" />
@@ -105,10 +105,11 @@ export default function LoginScreen({ onLogin }) {
                   id="auth-name"
                   type="text"
                   className="input-field input-with-icon"
-                  placeholder="Alex Rivera"
+                  placeholder="Rohan Verma"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   autoComplete="name"
+                  required
                 />
               </div>
             </div>
@@ -139,7 +140,7 @@ export default function LoginScreen({ onLogin }) {
         </form>
 
         <div className="demo-box">
-          <span>Demo: <strong className="mono">+15550101234</strong> / <strong className="mono">password123</strong></span>
+          <span>Demo: <strong className="mono">+919876543210</strong> / <strong className="mono">password123</strong></span>
           <button type="button" className="btn btn-secondary btn-sm" onClick={fillDemo}>
             <Sparkles size={14} />
             Fill Demo

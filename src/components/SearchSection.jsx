@@ -10,8 +10,7 @@ import {
   EyeOff,
   Flag,
 } from 'lucide-react';
-import { addVouch, formatPhoneDisplay } from '../data/store';
-import SplitFlapText from './SplitFlapText';
+import { addVouch, searchSuggestions, formatPersonLabel } from '../data/store';
 
 export default function SearchSection({
   currentUser,
@@ -24,19 +23,33 @@ export default function SearchSection({
 }) {
   const [showVouches, setShowVouches] = useState(false);
   const [showDealDoneForm, setShowDealDoneForm] = useState(false);
-  const [dealType, setDealType] = useState('Marketplace Trade');
+  const [dealType, setDealType] = useState('Concert Tickets');
   const [dealSource, setDealSource] = useState('WhatsApp Group');
   const [paymentMethod, setPaymentMethod] = useState('UPI');
   const [whatsappGroup, setWhatsappGroup] = useState('');
   const [dealNote, setDealNote] = useState('');
   const [vouchFeedback, setVouchFeedback] = useState(null);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  const suggestions = searchQuery.trim() ? searchSuggestions(searchQuery) : [];
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    setDropdownOpen(false);
     setShowVouches(false);
     setShowDealDoneForm(false);
     setVouchFeedback(null);
     onSearch(searchQuery);
+  };
+
+  const handleSelectSuggestion = (item) => {
+    const queryVal = item.phone || item.name;
+    setSearchQuery(item.name ? `${item.name}` : queryVal);
+    setDropdownOpen(false);
+    setShowVouches(false);
+    setShowDealDoneForm(false);
+    setVouchFeedback(null);
+    onSearch(queryVal);
   };
 
   const userAlreadyVouched =
@@ -47,7 +60,8 @@ export default function SearchSection({
     if (!searchResult) return;
 
     const res = addVouch({
-      rawTargetPhone: searchResult.phone,
+      rawTargetPhone: searchResult.phone || searchResult.name,
+      targetName: searchResult.name,
       vouchedBy: currentUser.phone,
       dealType,
       dealSource,
@@ -63,42 +77,103 @@ export default function SearchSection({
 
     setVouchFeedback({
       type: 'success',
-      text: `Vouch added! You are now counted among the people vouching for ${searchResult.phone}.`,
+      text: `Vouch added! You are now counted among the people vouching for ${searchResult.displayTitle}.`,
     });
     setDealNote('');
     setWhatsappGroup('');
     setShowDealDoneForm(false);
     setShowVouches(true);
-    onRefreshSearch(searchResult.phone);
+    onRefreshSearch(searchResult.phone || searchResult.name);
   };
 
-  return (
-    <div>
-      <section className="card search-hero">
-        <h1>Search for a number</h1>
-        <p>
-          Check if a phone number is in the scammers list, see how many people vouch for them, or
-          vouch after completing a deal.
-        </p>
+  const isLanding = !searchResult;
 
-        <form className="search-form" onSubmit={handleSubmit}>
-          <div className="input-wrap search-input-wrap">
-            <Search size={18} className="input-icon" />
+  return (
+    <div className={isLanding ? 'google-landing' : ''}>
+      <section className={isLanding ? 'google-search-center' : 'card search-hero'}>
+        {isLanding ? (
+          <div className="google-hero-head">
+            <h1 className="google-hero-title">TrustCheck</h1>
+            <p className="google-hero-sub">
+              Search any phone number for scam reports or community vouches
+            </p>
+          </div>
+        ) : (
+          <>
+            <h1>Search for a number</h1>
+            <p>
+              Check if a phone number is in the scammers list, see how many people vouch for them, or
+              vouch after completing a deal.
+            </p>
+          </>
+        )}
+
+        <div className="pill-search-container">
+          <form className="pill-search-form" onSubmit={handleSubmit}>
+            <Search size={20} className="pill-search-icon" />
             <input
-              type="tel"
-              className="input-field search-input mono"
-              placeholder="Search for a number (e.g. +15559990001)"
+              type="text"
+              className="pill-search-input"
+              placeholder="Search by phone number or name (e.g. Dev)..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              aria-label="Search for a number"
+              onFocus={() => setDropdownOpen(true)}
+              onBlur={() => setTimeout(() => setDropdownOpen(false), 160)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setDropdownOpen(true);
+              }}
+              aria-label="Search for a phone number or name"
               required
             />
-          </div>
-          <button type="submit" className="btn btn-primary">
-            <Search size={17} />
-            Search
-          </button>
-        </form>
+            <button type="submit" className="pill-search-submit">
+              Search
+            </button>
+          </form>
+
+          {dropdownOpen && suggestions.length > 0 && (
+            <div className="search-dropdown" role="listbox" aria-label="Search suggestions">
+              <div className="search-dropdown-header">Matching people &amp; numbers</div>
+              {suggestions.map((item) => {
+                const initials = (item.name || item.phone || '?')
+                  .split(' ')
+                  .map((p) => p[0])
+                  .join('')
+                  .slice(0, 2)
+                  .toUpperCase();
+                return (
+                  <button
+                    key={item.key}
+                    type="button"
+                    className="search-dropdown-item"
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      handleSelectSuggestion(item);
+                    }}
+                  >
+                    <span className={`search-dropdown-avatar ${item.status}`}>
+                      {initials}
+                    </span>
+                    <span className="search-dropdown-info">
+                      <span className="search-dropdown-name">
+                        {item.name || item.phone}
+                      </span>
+                      {item.phone && (
+                        <span className="search-dropdown-phone mono">{item.phone}</span>
+                      )}
+                    </span>
+                    <span className={`search-dropdown-status ${item.status}`}>
+                      {item.status === 'scammer'
+                        ? 'Scammer'
+                        : item.status === 'vouched'
+                          ? `${item.count} Vouch${item.count === 1 ? '' : 'es'}`
+                          : 'Member'}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
       </section>
 
       {searchResult && (
@@ -106,46 +181,6 @@ export default function SearchSection({
           className={`result-card ${searchResult.isScammer ? 'scammer' : 'clean'}`}
           aria-live="polite"
         >
-          <div className="split-flap-wrap">
-            <SplitFlapText
-              key={`${searchResult.phone}-${searchResult.isScammer}-${searchResult.vouchCount}`}
-              text={
-                searchResult.isScammer
-                  ? 'POTENTIAL SCAMMER'
-                  : searchResult.vouchCount > 0
-                    ? 'LEGIT / VOUCHED'
-                    : 'NO REPORTS FOUND'
-              }
-              flipDuration={0.09}
-              stagger={0.04}
-              flipsPerChar={6}
-              charset="alphanumeric"
-              tileColor={
-                searchResult.isScammer
-                  ? '#450a0a'
-                  : searchResult.vouchCount > 0
-                    ? '#064e3b'
-                    : '#111827'
-              }
-              textColor={
-                searchResult.isScammer
-                  ? '#fca5a5'
-                  : searchResult.vouchCount > 0
-                    ? '#6ee7b7'
-                    : '#93c5fd'
-              }
-              fontSize={27}
-              tileRadius={7}
-              gap={5}
-              padTo={17}
-              align="left"
-              glare={0.35}
-              depth={0.6}
-              intro={true}
-              loop={false}
-            />
-          </div>
-
           <div className="result-header">
             <div>
               {searchResult.isScammer ? (
@@ -160,11 +195,11 @@ export default function SearchSection({
                 </div>
               )}
 
-              <div className="result-phone mono">{formatPhoneDisplay(searchResult.phone)}</div>
+              <div className="result-phone">{searchResult.displayTitle}</div>
               <div className="result-sub">
                 {searchResult.isScammer
                   ? `Found ${searchResult.scammerRecord.reports.length} scam report(s) on record. Exercise extreme caution.`
-                  : 'No scam reports found in the scammers list for this number.'}
+                  : 'No scam reports found in the scammers list.'}
               </div>
             </div>
 
@@ -216,8 +251,8 @@ export default function SearchSection({
               <Users size={17} style={{ color: 'var(--success)' }} />
               <span>
                 {searchResult.vouchCount === 1
-                  ? '1 person vouches for this number'
-                  : `${searchResult.vouchCount} people vouch for this number`}
+                  ? '1 person vouches for them'
+                  : `${searchResult.vouchCount} people vouch for them`}
               </span>
             </div>
             <button
@@ -232,7 +267,7 @@ export default function SearchSection({
           {/* Deal Done - Vouch for this inline form */}
           {showDealDoneForm && !userAlreadyVouched && (
             <form className="deal-done-box" onSubmit={handleConfirmDealDone}>
-              <h4>Deal Done — Add your vouch for {searchResult.phone}</h4>
+              <h4>Deal Done — Add your vouch for {searchResult.displayTitle}</h4>
               <div className="deal-done-grid">
                 <div>
                   <label className="form-label" htmlFor="dd-type">Deal Type</label>
@@ -242,11 +277,10 @@ export default function SearchSection({
                     value={dealType}
                     onChange={(e) => setDealType(e.target.value)}
                   >
-                    <option value="Marketplace Trade">Marketplace Trade</option>
-                    <option value="Freelance Service">Freelance Service</option>
-                    <option value="P2P Exchange">P2P Exchange</option>
-                    <option value="Rental / Booking">Rental / Booking</option>
-                    <option value="Other Deal">Other Deal</option>
+                    <option value="Concert Tickets">Concert Tickets</option>
+                    <option value="Movie Tickets">Movie Tickets</option>
+                    <option value="Cricket Tickets">Cricket Tickets</option>
+                    <option value="Other Offers and Deals">Other Offers and Deals</option>
                   </select>
                 </div>
 
@@ -337,7 +371,7 @@ export default function SearchSection({
                       {rep.category}
                     </span>
                     <span className="item-meta">
-                      Reported by <span className="mono">{rep.reportedBy}</span> •{' '}
+                      Reported by {formatPersonLabel(rep.reportedBy)} •{' '}
                       {new Date(rep.createdAt).toLocaleDateString()}
                     </span>
                   </div>
@@ -391,7 +425,7 @@ export default function SearchSection({
                         )}
                       </div>
                       <span className="item-meta">
-                        Vouched by <span className="mono">{v.vouchedBy}</span> •{' '}
+                        Vouched by {formatPersonLabel(v.vouchedBy)} •{' '}
                         {new Date(v.createdAt).toLocaleDateString()}
                       </span>
                     </div>

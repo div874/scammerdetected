@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { X, Handshake, ShieldAlert, AlertCircle } from 'lucide-react';
-import { addScammerReport, addVouch } from '../data/store';
+import { addScammerReport, addVouch, addSelfVouch } from '../data/store';
 
 export function AddVouchModal({ initialPhone = '', currentUser, onClose, onSuccess }) {
+  const [vouchMode, setVouchMode] = useState(initialPhone ? 'other' : 'self'); // 'self' | 'other'
   const [phone, setPhone] = useState(initialPhone);
-  const [dealType, setDealType] = useState('Marketplace Trade');
+  const [dealType, setDealType] = useState('Concert Tickets');
   const [dealSource, setDealSource] = useState('WhatsApp Group');
   const [paymentMethod, setPaymentMethod] = useState('UPI');
   const [whatsappGroup, setWhatsappGroup] = useState('');
@@ -14,20 +15,31 @@ export function AddVouchModal({ initialPhone = '', currentUser, onClose, onSucce
   const handleSubmit = (e) => {
     e.preventDefault();
     setError('');
-    const res = addVouch({
-      rawTargetPhone: phone,
-      vouchedBy: currentUser.phone,
-      dealType,
-      dealSource,
-      paymentMethod,
-      whatsappGroup,
-      note,
-    });
+    const res =
+      vouchMode === 'self'
+        ? addSelfVouch({
+            currentUser,
+            rawPartner: phone,
+            dealType,
+            dealSource,
+            paymentMethod,
+            whatsappGroup,
+            note,
+          })
+        : addVouch({
+            rawTargetPhone: phone,
+            vouchedBy: currentUser.phone,
+            dealType,
+            dealSource,
+            paymentMethod,
+            whatsappGroup,
+            note,
+          });
     if (!res.ok) {
       setError(res.error);
       return;
     }
-    onSuccess(res.vouch.targetPhone);
+    onSuccess(res.target || res.vouch.targetPhone || res.vouch.targetName);
   };
 
   return (
@@ -43,6 +55,29 @@ export function AddVouchModal({ initialPhone = '', currentUser, onClose, onSucce
           </button>
         </div>
 
+        <div className="auth-tabs" role="tablist" style={{ marginBottom: 16 }}>
+          <button
+            type="button"
+            className={`auth-tab ${vouchMode === 'self' ? 'active' : ''}`}
+            onClick={() => {
+              setVouchMode('self');
+              setError('');
+            }}
+          >
+            For Myself (Past Deal)
+          </button>
+          <button
+            type="button"
+            className={`auth-tab ${vouchMode === 'other' ? 'active' : ''}`}
+            onClick={() => {
+              setVouchMode('other');
+              setError('');
+            }}
+          >
+            For Someone Else
+          </button>
+        </div>
+
         {error && (
           <div className="alert alert-danger">
             <AlertCircle size={17} style={{ flexShrink: 0 }} />
@@ -53,13 +88,19 @@ export function AddVouchModal({ initialPhone = '', currentUser, onClose, onSucce
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label className="form-label" htmlFor="vouch-phone">
-              Phone Number to Vouch For
+              {vouchMode === 'self'
+                ? 'Past Deal Partner (Phone Number or Name)'
+                : 'Phone Number or Name'}
             </label>
             <input
               id="vouch-phone"
-              type="tel"
-              className="input-field mono"
-              placeholder="+15552223344"
+              type="text"
+              className="input-field"
+              placeholder={
+                vouchMode === 'self'
+                  ? '+919810223344 or Amit Patel (added as your vouch)'
+                  : '+919820112233 or Priya Nair'
+              }
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               required
@@ -76,11 +117,10 @@ export function AddVouchModal({ initialPhone = '', currentUser, onClose, onSucce
               value={dealType}
               onChange={(e) => setDealType(e.target.value)}
             >
-              <option value="Marketplace Trade">Marketplace Trade</option>
-              <option value="Freelance Service">Freelance Service</option>
-              <option value="P2P Exchange">P2P Exchange</option>
-              <option value="Rental / Booking">Rental / Booking</option>
-              <option value="Other Deal">Other Deal</option>
+              <option value="Concert Tickets">Concert Tickets</option>
+              <option value="Movie Tickets">Movie Tickets</option>
+              <option value="Cricket Tickets">Cricket Tickets</option>
+              <option value="Other Offers and Deals">Other Offers and Deals</option>
             </select>
           </div>
 
@@ -202,6 +242,29 @@ export function ReportScammerModal({ initialPhone = '', currentUser, onClose, on
           </button>
         </div>
 
+        <div className="auth-tabs" role="tablist" style={{ marginBottom: 16 }}>
+          <button
+            type="button"
+            className={`auth-tab ${vouchMode === 'self' ? 'active' : ''}`}
+            onClick={() => {
+              setVouchMode('self');
+              setError('');
+            }}
+          >
+            For Myself (Past Deal)
+          </button>
+          <button
+            type="button"
+            className={`auth-tab ${vouchMode === 'other' ? 'active' : ''}`}
+            onClick={() => {
+              setVouchMode('other');
+              setError('');
+            }}
+          >
+            For Someone Else
+          </button>
+        </div>
+
         {error && (
           <div className="alert alert-danger">
             <AlertCircle size={17} style={{ flexShrink: 0 }} />
@@ -212,13 +275,13 @@ export function ReportScammerModal({ initialPhone = '', currentUser, onClose, on
         <form onSubmit={handleSubmit}>
           <div className="form-group">
             <label className="form-label" htmlFor="scam-phone">
-              Scammer Phone Number
+              Scammer Phone Number or Name
             </label>
             <input
               id="scam-phone"
-              type="tel"
-              className="input-field mono"
-              placeholder="+15559990001"
+              type="text"
+              className="input-field"
+              placeholder="+919811223344 or Dev Singh"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               required

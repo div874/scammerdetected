@@ -22,6 +22,7 @@ import {
   addAdminComment,
   deleteAdminComment,
   removeUser,
+  formatPersonLabel,
 } from '../data/store';
 
 export default function AdminPage({
@@ -219,7 +220,7 @@ export default function AdminPage({
                 <input
                   type="tel"
                   className="input-field mono"
-                  placeholder="+15559990001"
+                  placeholder="+919811223344"
                   value={scamPhone}
                   onChange={(e) => setScamPhone(e.target.value)}
                   required
@@ -265,7 +266,7 @@ export default function AdminPage({
                 <input
                   type="tel"
                   className="input-field mono"
-                  placeholder="+15552223344"
+                  placeholder="+919820112233"
                   value={commentPhone}
                   onChange={(e) => setCommentPhone(e.target.value)}
                   required
@@ -298,7 +299,7 @@ export default function AdminPage({
                 <input
                   type="tel"
                   className="input-field mono"
-                  placeholder="+15552223344"
+                  placeholder="+919820112233"
                   value={vouchPhone}
                   onChange={(e) => setVouchPhone(e.target.value)}
                   required
@@ -366,7 +367,7 @@ export default function AdminPage({
                             <span className="tag danger">{r.category}</span>
                             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                               <span className="item-meta">
-                                By <span className="mono">{r.reportedBy}</span>
+                                By {formatPersonLabel(r.reportedBy)}
                               </span>
                               <button
                                 type="button"
@@ -441,7 +442,7 @@ export default function AdminPage({
                       </div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                         <span className="item-meta">
-                          Vouched by <span className="mono">{v.vouchedBy}</span>
+                          Vouched by {formatPersonLabel(v.vouchedBy)}
                         </span>
                         <button
                           type="button"
