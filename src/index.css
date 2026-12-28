@@ -781,10 +781,6 @@ select {
   border-left: 3px solid var(--danger);
 }
 
-.vouch-item {
-  border-left: 3px solid var(--success);
-}
-
 .item-top {
   display: flex;
   align-items: center;
@@ -1253,5 +1249,93 @@ select {
     width: calc(100% - 92px);
     left: 16px;
     transform: none;
+  }
+}
+
+/* Mobile / Phone Screen Responsiveness */
+@media (max-width: 640px) {
+  .topbar-inner {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .nav-tabs {
+    order: 2;
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+
+  .nav-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-tab {
+    flex: 0 0 auto;
+    padding: 7px 11px;
+    font-size: 0.8rem;
+  }
+
+  .topbar-actions {
+    margin-left: auto;
+  }
+
+  .main-content {
+    padding: 18px 14px 96px;
+  }
+
+  .google-landing {
+    min-height: calc(100vh - 220px);
+    padding: 12px 0 64px;
+  }
+
+  .card,
+  .result-card {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+
+  .pill-search-form {
+    padding: 5px 5px 5px 14px;
+    gap: 8px;
+  }
+
+  .pill-search-input {
+    font-size: 0.92rem;
+    padding: 8px 2px;
+  }
+
+  .pill-search-submit {
+    padding: 8px 14px;
+    font-size: 0.84rem;
+  }
+
+  .result-phone {
+    font-size: 1.25rem;
+  }
+
+  .modal-card,
+  .auth-card {
+    padding: 20px 16px;
+    border-radius: 18px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .bottom-announcement-bar {
+    bottom: 12px;
+    left: 12px;
+    width: calc(100% - 74px);
+    padding: 8px 12px;
+  }
+
+  .whatsapp-fab {
+    bottom: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
   }
 }

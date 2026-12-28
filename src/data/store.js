@@ -1,6 +1,6 @@
 const STORAGE_KEYS = {
   USERS: 'trustcheck_users_v5',
-  SESSION: 'trustcheck_session_v5',
+  SESSION: 'trustcheck_session_persistent',
   SCAMMERS: 'trustcheck_scammers_v5',
   VOUCHES: 'trustcheck_vouches_v5',
   ANNOUNCEMENTS: 'trustcheck_announcements_v5',

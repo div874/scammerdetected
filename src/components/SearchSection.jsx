@@ -414,16 +414,6 @@ export default function SearchSection({
                 searchResult.vouches.map((v) => (
                   <div key={v.id} className="vouch-item">
                     <div className="item-top">
-                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                        <span className="tag success">{v.dealType}</span>
-                        {v.dealSource && <span className="tag">{v.dealSource}</span>}
-                        {v.paymentMethod && <span className="tag">{v.paymentMethod}</span>}
-                        {v.whatsappGroup && (
-                          <span className="tag" style={{ borderColor: 'rgba(16, 185, 129, 0.35)', color: '#a7f3d0' }}>
-                            WA: {v.whatsappGroup}
-                          </span>
-                        )}
-                      </div>
                       <span className="item-meta">
                         Vouched by {formatPersonLabel(v.vouchedBy)} •{' '}
                         {new Date(v.createdAt).toLocaleDateString()}

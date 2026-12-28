@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import {
+  Home,
   Search,
   Users,
   PlusCircle,
@@ -19,6 +20,7 @@ import {
   getAllUsers,
   isAdminUser,
   lookupNumber,
+  normalizePhone,
   resetDemoData,
 } from './data/store';
 import LoginScreen from './components/LoginScreen';
@@ -109,7 +111,14 @@ export default function App() {
     );
   }
 
-  const userVouchesCount = vouches.filter((v) => v.vouchedBy === user.phone).length;
+  const userVouchesCount = vouches.filter((v) => {
+    const myPhone = normalizePhone(user.phone);
+    const myName = (user.name || '').trim().toLowerCase();
+    return (
+      (myPhone && normalizePhone(v.targetPhone) === myPhone) ||
+      (myName && (v.targetName || '').trim().toLowerCase() === myName)
+    );
+  }).length;
   const userReportsCount = scammers.reduce(
     (sum, s) => sum + s.reports.filter((r) => r.reportedBy === user.phone).length,
     0
@@ -138,7 +147,19 @@ export default function App() {
           <nav className="nav-tabs" aria-label="Main navigation">
             <button
               type="button"
-              className={`nav-tab ${activeTab === 'search' ? 'active' : ''}`}
+              className={`nav-tab ${activeTab === 'search' && !searchResult ? 'active' : ''}`}
+              onClick={() => {
+                setActiveTab('search');
+                setSearchResult(null);
+                setSearchQuery('');
+              }}
+            >
+              <Home size={15} />
+              Home
+            </button>
+            <button
+              type="button"
+              className={`nav-tab ${activeTab === 'search' && searchResult ? 'active' : ''}`}
               onClick={() => setActiveTab('search')}
             >
               <Search size={15} />
@@ -150,7 +171,7 @@ export default function App() {
               onClick={() => setActiveTab('vouches')}
             >
               <Users size={15} />
-              View Vouches ({vouches.length})
+              View Vouches ({userVouchesCount})
             </button>
             <button
               type="button"
@@ -235,7 +256,6 @@ export default function App() {
           <VouchesView
             vouches={vouches}
             currentUser={user}
-            users={users}
             onOpenAddVouch={(phone) => setVouchModalPhone(phone)}
             onQuickSearch={handleQuickInspect}
           />
