@@ -3,6 +3,7 @@ const STORAGE_KEYS = {
   SESSION: 'trustcheck_session_v1',
   SCAMMERS: 'trustcheck_scammers_v1',
   VOUCHES: 'trustcheck_vouches_v1',
+  ANNOUNCEMENTS: 'trustcheck_announcements_v1',
 };
 
 export function normalizePhone(raw) {
@@ -92,6 +93,36 @@ const DEFAULT_VOUCHES = [
   },
 ];
 
+const DEFAULT_ANNOUNCEMENTS = [
+  {
+    id: 'promo-1',
+    type: 'announcement',
+    title: 'Stay Alert for Holiday Phishing',
+    body: 'Never share OTP codes or send advance deposits to unverified numbers. Always check TrustCheck first.',
+    ctaLabel: 'Safety Tips',
+    ctaUrl: '#safety',
+    createdAt: '2026-12-28T09:00:00Z',
+  },
+  {
+    id: 'promo-2',
+    type: 'ad',
+    title: 'SafeEscrow P2P Protection',
+    body: 'Hold funds securely until both sides confirm Deal Done. Zero fraud risk for marketplace trades.',
+    ctaLabel: 'Learn More',
+    ctaUrl: '#escrow',
+    createdAt: '2026-12-27T12:00:00Z',
+  },
+  {
+    id: 'promo-3',
+    type: 'announcement',
+    title: 'Community Vouches Live',
+    body: 'Completed a smooth deal? Click "Deal Done - Vouch for this" after searching to help others trust good sellers.',
+    ctaLabel: '',
+    ctaUrl: '',
+    createdAt: '2026-12-26T15:30:00Z',
+  },
+];
+
 function readJson(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -116,12 +147,16 @@ export function ensureSeedData() {
   if (!localStorage.getItem(STORAGE_KEYS.VOUCHES)) {
     writeJson(STORAGE_KEYS.VOUCHES, DEFAULT_VOUCHES);
   }
+  if (!localStorage.getItem(STORAGE_KEYS.ANNOUNCEMENTS)) {
+    writeJson(STORAGE_KEYS.ANNOUNCEMENTS, DEFAULT_ANNOUNCEMENTS);
+  }
 }
 
 export function resetDemoData() {
   writeJson(STORAGE_KEYS.USERS, DEFAULT_USERS);
   writeJson(STORAGE_KEYS.SCAMMERS, DEFAULT_SCAMMERS);
   writeJson(STORAGE_KEYS.VOUCHES, DEFAULT_VOUCHES);
+  writeJson(STORAGE_KEYS.ANNOUNCEMENTS, DEFAULT_ANNOUNCEMENTS);
 }
 
 export function getSession() {
@@ -289,4 +324,28 @@ export function addVouch({ rawTargetPhone, vouchedBy, dealType, note }) {
 
   writeJson(STORAGE_KEYS.VOUCHES, [newVouch, ...vouches]);
   return { ok: true, vouch: newVouch };
+}
+
+export function getAnnouncements() {
+  ensureSeedData();
+  return readJson(STORAGE_KEYS.ANNOUNCEMENTS, DEFAULT_ANNOUNCEMENTS);
+}
+
+export function addAnnouncement({ type, title, body, ctaLabel, ctaUrl }) {
+  ensureSeedData();
+  if (!title?.trim() || !body?.trim()) {
+    return { ok: false, error: 'Headline and message are required.' };
+  }
+  const items = getAnnouncements();
+  const entry = {
+    id: `promo-${Date.now()}`,
+    type: type === 'ad' ? 'ad' : 'announcement',
+    title: title.trim(),
+    body: body.trim(),
+    ctaLabel: ctaLabel?.trim() || '',
+    ctaUrl: ctaUrl?.trim() || '',
+    createdAt: new Date().toISOString(),
+  };
+  writeJson(STORAGE_KEYS.ANNOUNCEMENTS, [entry, ...items]);
+  return { ok: true, item: entry };
 }

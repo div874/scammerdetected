@@ -16,6 +16,7 @@ import {
   clearSession,
   getScammers,
   getVouches,
+  getAnnouncements,
   lookupNumber,
   resetDemoData,
 } from './data/store';
@@ -23,6 +24,7 @@ import LoginScreen from './components/LoginScreen';
 import SearchSection from './components/SearchSection';
 import VouchesView from './components/VouchesView';
 import { AddVouchModal, ReportScammerModal } from './components/ActionModals';
+import { TopAnnouncementBanner, SquareAdBox } from './components/AnnouncementAdBox';
 
 export default function App() {
   const [user, setUser] = useState(() => {
@@ -36,6 +38,7 @@ export default function App() {
 
   const [scammers, setScammers] = useState(() => getScammers());
   const [vouches, setVouches] = useState(() => getVouches());
+  const [announcements, setAnnouncements] = useState(() => getAnnouncements());
 
   const [vouchModalPhone, setVouchModalPhone] = useState(null); // string | null
   const [reportModalPhone, setReportModalPhone] = useState(null); // string | null
@@ -44,6 +47,7 @@ export default function App() {
   const syncData = (targetPhoneToRefresh = null) => {
     setScammers(getScammers());
     setVouches(getVouches());
+    setAnnouncements(getAnnouncements());
     const phoneToCheck = targetPhoneToRefresh || searchResult?.phone;
     if (phoneToCheck) {
       setSearchResult(lookupNumber(phoneToCheck));
@@ -139,6 +143,8 @@ export default function App() {
       </header>
 
       <main className="main-content">
+        <TopAnnouncementBanner items={announcements} />
+
         {banner && (
           <div className="alert alert-success" role="status">
             <CheckCircle2 size={18} style={{ flexShrink: 0 }} />
@@ -187,62 +193,66 @@ export default function App() {
         </div>
 
         {activeTab === 'search' ? (
-          <>
-            <SearchSection
-              currentUser={user}
-              searchQuery={searchQuery}
-              setSearchQuery={setSearchQuery}
-              searchResult={searchResult}
-              onSearch={handleSearch}
-              onRefreshSearch={(phone) => syncData(phone)}
-              onOpenReportModal={(phone) => setReportModalPhone(phone)}
-            />
+          <div className="dashboard-grid">
+            <div>
+              <SearchSection
+                currentUser={user}
+                searchQuery={searchQuery}
+                setSearchQuery={setSearchQuery}
+                searchResult={searchResult}
+                onSearch={handleSearch}
+                onRefreshSearch={(phone) => syncData(phone)}
+                onOpenReportModal={(phone) => setReportModalPhone(phone)}
+              />
 
-            <div className="stats-row">
-              <div className="stat-card">
-                <div
-                  className="stat-icon"
-                  style={{ background: 'var(--danger-soft)', color: '#fca5a5' }}
-                >
-                  <ShieldAlert size={20} />
-                </div>
-                <div>
-                  <div className="stat-value">{scammers.length}</div>
-                  <div className="stat-label">
-                    Flagged Numbers ({totalScamReports} reports)
+              <div className="stats-row">
+                <div className="stat-card">
+                  <div
+                    className="stat-icon"
+                    style={{ background: 'var(--danger-soft)', color: '#fca5a5' }}
+                  >
+                    <ShieldAlert size={20} />
+                  </div>
+                  <div>
+                    <div className="stat-value">{scammers.length}</div>
+                    <div className="stat-label">
+                      Flagged Numbers ({totalScamReports} reports)
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="stat-card">
-                <div
-                  className="stat-icon"
-                  style={{ background: 'var(--success-soft)', color: '#6ee7b7' }}
-                >
-                  <Users size={20} />
-                </div>
-                <div>
-                  <div className="stat-value">{vouches.length}</div>
-                  <div className="stat-label">Total Community Vouches</div>
-                </div>
-              </div>
-
-              <div className="stat-card">
-                <div
-                  className="stat-icon"
-                  style={{ background: 'var(--primary-soft)', color: '#93c5fd' }}
-                >
-                  <ShieldCheck size={20} />
-                </div>
-                <div>
-                  <div className="stat-value">
-                    {new Set(vouches.map((v) => v.targetPhone)).size}
+                <div className="stat-card">
+                  <div
+                    className="stat-icon"
+                    style={{ background: 'var(--success-soft)', color: '#6ee7b7' }}
+                  >
+                    <Users size={20} />
                   </div>
-                  <div className="stat-label">Vouched Phone Numbers</div>
+                  <div>
+                    <div className="stat-value">{vouches.length}</div>
+                    <div className="stat-label">Total Community Vouches</div>
+                  </div>
+                </div>
+
+                <div className="stat-card">
+                  <div
+                    className="stat-icon"
+                    style={{ background: 'var(--primary-soft)', color: '#93c5fd' }}
+                  >
+                    <ShieldCheck size={20} />
+                  </div>
+                  <div>
+                    <div className="stat-value">
+                      {new Set(vouches.map((v) => v.targetPhone)).size}
+                    </div>
+                    <div className="stat-label">Vouched Phone Numbers</div>
+                  </div>
                 </div>
               </div>
             </div>
-          </>
+
+            <SquareAdBox items={announcements} onAdded={() => syncData()} />
+          </div>
         ) : (
           <VouchesView
             vouches={vouches}
