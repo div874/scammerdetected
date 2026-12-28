@@ -1,7 +1,7 @@
 import { DEFAULT_SCAMMERS } from './scammersSeed';
 
 const STORAGE_KEYS = {
-  USERS: 'trustcheck_users_v7',
+  USERS: 'trustcheck_users_v8',
   SESSION: 'trustcheck_session_persistent',
   SCAMMERS: 'trustcheck_scammers_v6',
   VOUCHES: 'trustcheck_vouches_v6',
@@ -69,17 +69,33 @@ export function parseIdentifier(raw) {
   return { kind: 'name', value: trimmed, key: trimmed.toLowerCase() };
 }
 
+function hashPassword(password, salt) {
+  const input = `${salt}:${password}:trustcheck_kdf_v1`;
+  let h1 = 0x811c9dc5;
+  let h2 = 0x9e3779b9;
+  for (let i = 0; i < input.length; i++) {
+    const ch = input.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 0x01000193);
+    h2 = Math.imul(h2 ^ (ch + i), 0x85ebca6b);
+  }
+  return `${(h1 >>> 0).toString(16).padStart(8, '0')}${(h2 >>> 0).toString(16).padStart(8, '0')}`;
+}
+
+function computeAdminToken(phone) {
+  return hashPassword(normalizePhone(phone), 'admin_session_seal');
+}
+
 const DEFAULT_USERS = [
   {
     phone: '+919800000000',
-    password: 'admin1234',
+    passwordHash: hashPassword('admin1234', '+919800000000'),
     name: 'Admin',
     role: 'admin',
     createdAt: '2026-12-01T09:00:00Z',
   },
   {
     phone: '+919876543210',
-    password: 'password123',
+    passwordHash: hashPassword('password123', '+919876543210'),
     name: 'Rohan Verma',
     role: 'user',
     createdAt: '2026-12-01T10:00:00Z',
@@ -94,14 +110,21 @@ function readJson(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
     if (!raw) return fallback;
-    return JSON.parse(raw);
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(fallback) && !Array.isArray(parsed)) return fallback;
+    return parsed;
   } catch {
     return fallback;
   }
 }
 
 function writeJson(key, value) {
-  localStorage.setItem(key, JSON.stringify(value));
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function ensureSeedData() {
@@ -136,38 +159,53 @@ export function resetDemoData() {
 }
 
 export function isAdminUser(user) {
-  return Boolean(user && (user.role === 'admin' || normalizePhone(user.phone) === ADMIN_PHONE));
+  if (!user) return false;
+  const norm = normalizePhone(user.phone);
+  return (
+    user.role === 'admin' &&
+    norm === ADMIN_PHONE &&
+    user.adminToken === computeAdminToken(norm)
+  );
 }
 
 export function getSession() {
-  return readJson(STORAGE_KEYS.SESSION, null);
+  const session = readJson(STORAGE_KEYS.SESSION, null);
+  if (!session || typeof session !== 'object' || !session.phone) return null;
+  return session;
 }
 
 export function clearSession() {
-  localStorage.removeItem(STORAGE_KEYS.SESSION);
+  try {
+    localStorage.removeItem(STORAGE_KEYS.SESSION);
+  } catch {
+    // ignore storage errors
+  }
 }
 
 export function loginWithPhone(rawPhone, password) {
   ensureSeedData();
   const phone = normalizePhone(rawPhone);
-  if (!phone || phone.replace(/\D/g, '').length < 7) {
+  if (!phone || phone.replace(/\D/g, '').length < 7 || phone.length > 20) {
     return { ok: false, error: 'Enter a valid phone number (at least 7 digits).' };
   }
-  if (!password || password.length < 4) {
-    return { ok: false, error: 'Password must be at least 4 characters.' };
+  if (!password || password.length < 4 || password.length > 128) {
+    return { ok: false, error: 'Password must be between 4 and 128 characters.' };
   }
 
   const users = readJson(STORAGE_KEYS.USERS, DEFAULT_USERS);
   const existing = users.find((u) => normalizePhone(u.phone) === phone);
 
   if (existing) {
-    if (existing.password !== password) {
+    const expectedHash = existing.passwordHash || hashPassword(existing.password || '', phone);
+    if (hashPassword(password, phone) !== expectedHash) {
       return { ok: false, error: 'Incorrect password for this phone number.' };
     }
+    const isAdmin = existing.role === 'admin' && normalizePhone(existing.phone) === ADMIN_PHONE;
     const session = {
       phone: existing.phone,
       name: existing.name || existing.phone,
-      role: existing.role || (normalizePhone(existing.phone) === ADMIN_PHONE ? 'admin' : 'user'),
+      role: isAdmin ? 'admin' : 'user',
+      ...(isAdmin ? { adminToken: computeAdminToken(existing.phone) } : {}),
     };
     writeJson(STORAGE_KEYS.SESSION, session);
     return { ok: true, user: session, isNew: false };
@@ -182,15 +220,15 @@ export function loginWithPhone(rawPhone, password) {
 export function registerWithPhone(rawPhone, password, name = '') {
   ensureSeedData();
   const phone = normalizePhone(rawPhone);
-  const cleanName = name.trim();
+  const cleanName = name.trim().slice(0, 80);
   if (!cleanName || cleanName.length < 2) {
     return { ok: false, error: 'Please enter your full name (at least 2 characters).' };
   }
-  if (!phone || phone.replace(/\D/g, '').length < 7) {
+  if (!phone || phone.replace(/\D/g, '').length < 7 || phone.length > 20) {
     return { ok: false, error: 'Enter a valid phone number (at least 7 digits).' };
   }
-  if (!password || password.length < 4) {
-    return { ok: false, error: 'Password must be at least 4 characters.' };
+  if (!password || password.length < 4 || password.length > 128) {
+    return { ok: false, error: 'Password must be between 4 and 128 characters.' };
   }
 
   const users = readJson(STORAGE_KEYS.USERS, DEFAULT_USERS);
@@ -200,7 +238,7 @@ export function registerWithPhone(rawPhone, password, name = '') {
 
   const newUser = {
     phone,
-    password,
+    passwordHash: hashPassword(password, phone),
     name: cleanName,
     role: 'user',
     createdAt: new Date().toISOString(),
@@ -220,31 +258,33 @@ export function updateUserProfile({ phone, name, currentPassword, newPassword })
   if (idx < 0) return { ok: false, error: 'Account not found.' };
 
   const user = users[idx];
-  let nextPassword = user.password;
+  let nextHash = user.passwordHash || hashPassword(user.password || '', norm);
   if (newPassword) {
-    if (currentPassword !== user.password) {
+    if (hashPassword(currentPassword || '', norm) !== nextHash) {
       return { ok: false, error: 'Current password is incorrect.' };
     }
-    if (newPassword.length < 4) {
-      return { ok: false, error: 'New password must be at least 4 characters.' };
+    if (newPassword.length < 4 || newPassword.length > 128) {
+      return { ok: false, error: 'New password must be between 4 and 128 characters.' };
     }
-    nextPassword = newPassword;
+    nextHash = hashPassword(newPassword, norm);
   }
 
-  const cleanName = name?.trim();
+  const cleanName = name?.trim().slice(0, 80);
   if (!cleanName || cleanName.length < 2) {
     return { ok: false, error: 'Full name is required (at least 2 characters).' };
   }
   const nextName = cleanName;
   const updatedUsers = users.map((u, i) =>
-    i === idx ? { ...u, name: nextName, password: nextPassword } : u
+    i === idx ? { ...u, name: nextName, passwordHash: nextHash } : u
   );
   writeJson(STORAGE_KEYS.USERS, updatedUsers);
 
+  const isAdmin = user.role === 'admin' && norm === ADMIN_PHONE;
   const session = {
     phone: user.phone,
     name: nextName,
-    role: user.role || (norm === ADMIN_PHONE ? 'admin' : 'user'),
+    role: isAdmin ? 'admin' : 'user',
+    ...(isAdmin ? { adminToken: computeAdminToken(user.phone) } : {}),
   };
   writeJson(STORAGE_KEYS.SESSION, session);
   return { ok: true, user: session };
@@ -663,6 +703,9 @@ export function getAnnouncements() {
 }
 
 export function addAnnouncement({ type, title, body, ctaLabel, ctaUrl }) {
+  if (!isAdminUser(getSession())) {
+    return { ok: false, error: 'Unauthorized: admin access required.' };
+  }
   ensureSeedData();
   if (!title?.trim() || !body?.trim()) {
     return { ok: false, error: 'Headline and message are required.' };
@@ -671,10 +714,10 @@ export function addAnnouncement({ type, title, body, ctaLabel, ctaUrl }) {
   const entry = {
     id: `promo-${Date.now()}`,
     type: type === 'ad' ? 'ad' : 'announcement',
-    title: title.trim(),
-    body: body.trim(),
-    ctaLabel: ctaLabel?.trim() || '',
-    ctaUrl: ctaUrl?.trim() || '',
+    title: title.trim().slice(0, 120),
+    body: body.trim().slice(0, 500),
+    ctaLabel: ctaLabel?.trim().slice(0, 40) || '',
+    ctaUrl: ctaUrl?.trim().slice(0, 300) || '',
     createdAt: new Date().toISOString(),
   };
   writeJson(STORAGE_KEYS.ANNOUNCEMENTS, [entry, ...items]);
@@ -682,11 +725,13 @@ export function addAnnouncement({ type, title, body, ctaLabel, ctaUrl }) {
 }
 
 export function deleteAnnouncement(id) {
+  if (!isAdminUser(getSession())) return;
   const items = getAnnouncements().filter((i) => i.id !== id);
   writeJson(STORAGE_KEYS.ANNOUNCEMENTS, items);
 }
 
 export function removeScammerNumber(target) {
+  if (!isAdminUser(getSession())) return;
   const parsed = parseIdentifier(target);
   const updated = getScammers().filter((s) =>
     parsed.kind === 'phone'
@@ -697,6 +742,7 @@ export function removeScammerNumber(target) {
 }
 
 export function removeScamReport(target, reportId) {
+  if (!isAdminUser(getSession())) return;
   const parsed = parseIdentifier(target);
   const updated = getScammers()
     .map((s) => {
@@ -705,18 +751,23 @@ export function removeScamReport(target, reportId) {
           ? normalizePhone(s.phone) === parsed.value
           : (s.name || '').toLowerCase() === parsed.key;
       if (!matches) return s;
-      return { ...s, reports: s.reports.filter((r) => r.id !== reportId) };
+      const reports = Array.isArray(s.reports) ? s.reports : [];
+      return { ...s, reports: reports.filter((r) => r.id !== reportId) };
     })
-    .filter((s) => s.reports.length > 0);
+    .filter((s) => Array.isArray(s.reports) && s.reports.length > 0);
   writeJson(STORAGE_KEYS.SCAMMERS, updated);
 }
 
 export function removeVouch(vouchId) {
+  if (!isAdminUser(getSession())) return;
   const updated = getVouches().filter((v) => v.id !== vouchId);
   writeJson(STORAGE_KEYS.VOUCHES, updated);
 }
 
 export function addAdminComment({ rawPhone, comment, author }) {
+  if (!isAdminUser(getSession())) {
+    return { ok: false, error: 'Unauthorized: admin access required.' };
+  }
   ensureSeedData();
   const parsed = parseIdentifier(rawPhone);
   if (parsed.kind === 'empty') {
@@ -729,7 +780,7 @@ export function addAdminComment({ rawPhone, comment, author }) {
   const entry = {
     id: `acom-${Date.now()}`,
     phone: parsed.value,
-    comment: comment.trim(),
+    comment: comment.trim().slice(0, 500),
     author: author || 'Admin',
     createdAt: new Date().toISOString(),
   };
@@ -738,6 +789,7 @@ export function addAdminComment({ rawPhone, comment, author }) {
 }
 
 export function deleteAdminComment(commentId) {
+  if (!isAdminUser(getSession())) return;
   const updated = getAdminComments().filter((c) => c.id !== commentId);
   writeJson(STORAGE_KEYS.ADMIN_COMMENTS, updated);
 }
@@ -804,6 +856,7 @@ export function getMutualVouches(personA, personB) {
 }
 
 export function removeUser(phone) {
+  if (!isAdminUser(getSession())) return;
   const norm = normalizePhone(phone);
   if (norm === ADMIN_PHONE) return;
   const updated = getAllUsers().filter((u) => normalizePhone(u.phone) !== norm);

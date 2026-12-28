@@ -1,6 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Megaphone, Sparkles, ExternalLink, ChevronLeft, ChevronRight, X } from 'lucide-react';
 
+function safeHref(rawUrl) {
+  const url = String(rawUrl || '').trim();
+  if (!url) return '#';
+  if (url.startsWith('#') || /^https?:\/\//i.test(url)) return url;
+  return '#';
+}
+
 export function BottomAnnouncementButton({ items }) {
   const [idx, setIdx] = useState(0);
   const [dismissed, setDismissed] = useState(false);
@@ -33,9 +40,9 @@ export function BottomAnnouncementButton({ items }) {
         <div className="bottom-announcement-actions">
           {current.ctaLabel && (
             <a
-              href={current.ctaUrl || '#'}
-              target={current.ctaUrl?.startsWith('http') ? '_blank' : undefined}
-              rel="noreferrer"
+              href={safeHref(current.ctaUrl)}
+              target={/^https?:\/\//i.test(current.ctaUrl || '') ? '_blank' : undefined}
+              rel="noopener noreferrer"
               className="promo-cta-link"
             >
               {current.ctaLabel}
