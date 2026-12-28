@@ -4,7 +4,10 @@ const STORAGE_KEYS = {
   SCAMMERS: 'trustcheck_scammers_v1',
   VOUCHES: 'trustcheck_vouches_v1',
   ANNOUNCEMENTS: 'trustcheck_announcements_v1',
+  ADMIN_COMMENTS: 'trustcheck_admin_comments_v1',
 };
+
+export const ADMIN_PHONE = '+15550000000';
 
 export function normalizePhone(raw) {
   if (!raw) return '';
@@ -23,9 +26,17 @@ export function formatPhoneDisplay(phone) {
 
 const DEFAULT_USERS = [
   {
+    phone: '+15550000000',
+    password: 'admin1234',
+    name: 'Site Admin',
+    role: 'admin',
+    createdAt: '2026-12-01T09:00:00Z',
+  },
+  {
     phone: '+15550101234',
     password: 'password123',
     name: 'Demo User',
+    role: 'user',
     createdAt: '2026-12-01T10:00:00Z',
   },
 ];
@@ -140,6 +151,11 @@ function writeJson(key, value) {
 export function ensureSeedData() {
   if (!localStorage.getItem(STORAGE_KEYS.USERS)) {
     writeJson(STORAGE_KEYS.USERS, DEFAULT_USERS);
+  } else {
+    const users = readJson(STORAGE_KEYS.USERS, DEFAULT_USERS);
+    if (!users.some((u) => normalizePhone(u.phone) === ADMIN_PHONE)) {
+      writeJson(STORAGE_KEYS.USERS, [DEFAULT_USERS[0], ...users]);
+    }
   }
   if (!localStorage.getItem(STORAGE_KEYS.SCAMMERS)) {
     writeJson(STORAGE_KEYS.SCAMMERS, DEFAULT_SCAMMERS);
@@ -150,6 +166,9 @@ export function ensureSeedData() {
   if (!localStorage.getItem(STORAGE_KEYS.ANNOUNCEMENTS)) {
     writeJson(STORAGE_KEYS.ANNOUNCEMENTS, DEFAULT_ANNOUNCEMENTS);
   }
+  if (!localStorage.getItem(STORAGE_KEYS.ADMIN_COMMENTS)) {
+    writeJson(STORAGE_KEYS.ADMIN_COMMENTS, []);
+  }
 }
 
 export function resetDemoData() {
@@ -157,6 +176,11 @@ export function resetDemoData() {
   writeJson(STORAGE_KEYS.SCAMMERS, DEFAULT_SCAMMERS);
   writeJson(STORAGE_KEYS.VOUCHES, DEFAULT_VOUCHES);
   writeJson(STORAGE_KEYS.ANNOUNCEMENTS, DEFAULT_ANNOUNCEMENTS);
+  writeJson(STORAGE_KEYS.ADMIN_COMMENTS, []);
+}
+
+export function isAdminUser(user) {
+  return Boolean(user && (user.role === 'admin' || normalizePhone(user.phone) === ADMIN_PHONE));
 }
 
 export function getSession() {
@@ -184,7 +208,11 @@ export function loginWithPhone(rawPhone, password) {
     if (existing.password !== password) {
       return { ok: false, error: 'Incorrect password for this phone number.' };
     }
-    const session = { phone: existing.phone, name: existing.name || existing.phone };
+    const session = {
+      phone: existing.phone,
+      name: existing.name || existing.phone,
+      role: existing.role || (normalizePhone(existing.phone) === ADMIN_PHONE ? 'admin' : 'user'),
+    };
     writeJson(STORAGE_KEYS.SESSION, session);
     return { ok: true, user: session, isNew: false };
   }
@@ -214,11 +242,12 @@ export function registerWithPhone(rawPhone, password, name = '') {
     phone,
     password,
     name: name.trim() || phone,
+    role: 'user',
     createdAt: new Date().toISOString(),
   };
   writeJson(STORAGE_KEYS.USERS, [...users, newUser]);
 
-  const session = { phone: newUser.phone, name: newUser.name };
+  const session = { phone: newUser.phone, name: newUser.name, role: 'user' };
   writeJson(STORAGE_KEYS.SESSION, session);
   return { ok: true, user: session, isNew: true };
 }
@@ -233,15 +262,22 @@ export function getVouches() {
   return readJson(STORAGE_KEYS.VOUCHES, DEFAULT_VOUCHES);
 }
 
+export function getAdminComments() {
+  ensureSeedData();
+  return readJson(STORAGE_KEYS.ADMIN_COMMENTS, []);
+}
+
 export function lookupNumber(rawPhone) {
   const phone = normalizePhone(rawPhone);
   if (!phone) return null;
 
   const scammers = getScammers();
   const vouches = getVouches();
+  const comments = getAdminComments();
 
   const scammerRecord = scammers.find((s) => normalizePhone(s.phone) === phone) || null;
   const numberVouches = vouches.filter((v) => normalizePhone(v.targetPhone) === phone);
+  const adminComments = comments.filter((c) => normalizePhone(c.phone) === phone);
 
   return {
     phone,
@@ -249,6 +285,7 @@ export function lookupNumber(rawPhone) {
     scammerRecord,
     vouches: numberVouches,
     vouchCount: numberVouches.length,
+    adminComments,
   };
 }
 
@@ -348,4 +385,69 @@ export function addAnnouncement({ type, title, body, ctaLabel, ctaUrl }) {
   };
   writeJson(STORAGE_KEYS.ANNOUNCEMENTS, [entry, ...items]);
   return { ok: true, item: entry };
+}
+
+export function deleteAnnouncement(id) {
+  const items = getAnnouncements().filter((i) => i.id !== id);
+  writeJson(STORAGE_KEYS.ANNOUNCEMENTS, items);
+}
+
+export function removeScammerNumber(phone) {
+  const norm = normalizePhone(phone);
+  const updated = getScammers().filter((s) => normalizePhone(s.phone) !== norm);
+  writeJson(STORAGE_KEYS.SCAMMERS, updated);
+}
+
+export function removeScamReport(phone, reportId) {
+  const norm = normalizePhone(phone);
+  const updated = getScammers()
+    .map((s) => {
+      if (normalizePhone(s.phone) !== norm) return s;
+      return { ...s, reports: s.reports.filter((r) => r.id !== reportId) };
+    })
+    .filter((s) => s.reports.length > 0);
+  writeJson(STORAGE_KEYS.SCAMMERS, updated);
+}
+
+export function removeVouch(vouchId) {
+  const updated = getVouches().filter((v) => v.id !== vouchId);
+  writeJson(STORAGE_KEYS.VOUCHES, updated);
+}
+
+export function addAdminComment({ rawPhone, comment, author }) {
+  ensureSeedData();
+  const phone = normalizePhone(rawPhone);
+  if (!phone || phone.replace(/\D/g, '').length < 7) {
+    return { ok: false, error: 'Please enter a valid phone number.' };
+  }
+  if (!comment || !comment.trim()) {
+    return { ok: false, error: 'Please enter a comment.' };
+  }
+  const comments = getAdminComments();
+  const entry = {
+    id: `acom-${Date.now()}`,
+    phone,
+    comment: comment.trim(),
+    author: author || 'Admin',
+    createdAt: new Date().toISOString(),
+  };
+  writeJson(STORAGE_KEYS.ADMIN_COMMENTS, [entry, ...comments]);
+  return { ok: true, entry };
+}
+
+export function deleteAdminComment(commentId) {
+  const updated = getAdminComments().filter((c) => c.id !== commentId);
+  writeJson(STORAGE_KEYS.ADMIN_COMMENTS, updated);
+}
+
+export function getAllUsers() {
+  ensureSeedData();
+  return readJson(STORAGE_KEYS.USERS, DEFAULT_USERS);
+}
+
+export function removeUser(phone) {
+  const norm = normalizePhone(phone);
+  if (norm === ADMIN_PHONE) return;
+  const updated = getAllUsers().filter((u) => normalizePhone(u.phone) !== norm);
+  writeJson(STORAGE_KEYS.USERS, updated);
 }

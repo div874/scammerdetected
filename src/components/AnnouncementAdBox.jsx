@@ -68,7 +68,7 @@ export function TopAnnouncementBanner({ items }) {
   );
 }
 
-export function SquareAdBox({ items, onAdded }) {
+export function SquareAdBox({ items, onAdded, canPost = false }) {
   const [idx, setIdx] = useState(0);
   const [showAdd, setShowAdd] = useState(false);
   const [type, setType] = useState('ad');
@@ -114,19 +114,21 @@ export function SquareAdBox({ items, onAdded }) {
             {current?.type === 'ad' ? 'Advertisement' : 'Announcement'}
           </span>
 
-          <button
-            type="button"
-            className="btn btn-ghost btn-sm"
-            onClick={() => {
-              setError('');
-              setShowAdd((prev) => !prev);
-            }}
-            title="Post an announcement or advertisement"
-            style={{ padding: '4px 8px', fontSize: '0.76rem' }}
-          >
-            <Plus size={13} />
-            {showAdd ? 'Close' : 'Post'}
-          </button>
+          {canPost && (
+            <button
+              type="button"
+              className="btn btn-ghost btn-sm"
+              onClick={() => {
+                setError('');
+                setShowAdd((prev) => !prev);
+              }}
+              title="Post an announcement or advertisement"
+              style={{ padding: '4px 8px', fontSize: '0.76rem' }}
+            >
+              <Plus size={13} />
+              {showAdd ? 'Close' : 'Post'}
+            </button>
+          )}
         </div>
 
         {showAdd ? (

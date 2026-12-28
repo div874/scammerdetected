@@ -276,6 +276,25 @@ export default function SearchSection({
             </div>
           )}
 
+          {/* Official Admin Comments on this number */}
+          {searchResult.adminComments?.length > 0 && (
+            <div className="vouch-list" style={{ marginTop: 16 }}>
+              {searchResult.adminComments.map((c) => (
+                <div key={c.id} className="vouch-item" style={{ borderLeftColor: '#a78bfa' }}>
+                  <div className="item-top">
+                    <span className="tag" style={{ background: 'rgba(139, 92, 246, 0.16)', color: '#c4b5fd', borderColor: 'rgba(139, 92, 246, 0.35)' }}>
+                      Admin Note
+                    </span>
+                    <span className="item-meta">
+                      {new Date(c.createdAt).toLocaleDateString()}
+                    </span>
+                  </div>
+                  <p className="item-note">{c.comment}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
           {/* Expanded Vouches list */}
           {showVouches && (
             <div className="vouch-list">

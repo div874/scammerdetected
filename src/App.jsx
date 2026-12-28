@@ -9,6 +9,7 @@ import {
   Phone,
   RotateCcw,
   CheckCircle2,
+  Lock,
 } from 'lucide-react';
 import {
   ensureSeedData,
@@ -17,12 +18,16 @@ import {
   getScammers,
   getVouches,
   getAnnouncements,
+  getAdminComments,
+  getAllUsers,
+  isAdminUser,
   lookupNumber,
   resetDemoData,
 } from './data/store';
 import LoginScreen from './components/LoginScreen';
 import SearchSection from './components/SearchSection';
 import VouchesView from './components/VouchesView';
+import AdminPage from './components/AdminPage';
 import { AddVouchModal, ReportScammerModal } from './components/ActionModals';
 import { TopAnnouncementBanner, SquareAdBox } from './components/AnnouncementAdBox';
 
@@ -39,15 +44,21 @@ export default function App() {
   const [scammers, setScammers] = useState(() => getScammers());
   const [vouches, setVouches] = useState(() => getVouches());
   const [announcements, setAnnouncements] = useState(() => getAnnouncements());
+  const [adminComments, setAdminComments] = useState(() => getAdminComments());
+  const [users, setUsers] = useState(() => getAllUsers());
 
   const [vouchModalPhone, setVouchModalPhone] = useState(null); // string | null
   const [reportModalPhone, setReportModalPhone] = useState(null); // string | null
   const [banner, setBanner] = useState(null);
 
+  const isAdmin = isAdminUser(user);
+
   const syncData = (targetPhoneToRefresh = null) => {
     setScammers(getScammers());
     setVouches(getVouches());
     setAnnouncements(getAnnouncements());
+    setAdminComments(getAdminComments());
+    setUsers(getAllUsers());
     const phoneToCheck = targetPhoneToRefresh || searchResult?.phone;
     if (phoneToCheck) {
       setSearchResult(lookupNumber(phoneToCheck));
@@ -170,6 +181,21 @@ export default function App() {
               <Users size={16} />
               View Vouches ({vouches.length})
             </button>
+            {isAdmin && (
+              <button
+                type="button"
+                className={`nav-tab ${activeTab === 'admin' ? 'active' : ''}`}
+                onClick={() => setActiveTab('admin')}
+                style={
+                  activeTab === 'admin'
+                    ? { background: 'rgba(139, 92, 246, 0.16)', borderColor: 'rgba(139, 92, 246, 0.5)', color: '#c4b5fd' }
+                    : undefined
+                }
+              >
+                <Lock size={15} />
+                Admin
+              </button>
+            )}
           </div>
 
           <div className="quick-cta-group">
@@ -251,8 +277,18 @@ export default function App() {
               </div>
             </div>
 
-            <SquareAdBox items={announcements} onAdded={() => syncData()} />
+            <SquareAdBox items={announcements} onAdded={() => syncData()} canPost={isAdmin} />
           </div>
+        ) : activeTab === 'admin' && isAdmin ? (
+          <AdminPage
+            currentUser={user}
+            scammers={scammers}
+            vouches={vouches}
+            announcements={announcements}
+            adminComments={adminComments}
+            users={users}
+            onSync={() => syncData()}
+          />
         ) : (
           <VouchesView
             vouches={vouches}
