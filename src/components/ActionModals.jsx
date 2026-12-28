@@ -1,0 +1,212 @@
+import { useState } from 'react';
+import { X, Handshake, ShieldAlert, AlertCircle } from 'lucide-react';
+import { addScammerReport, addVouch } from '../data/store';
+
+export function AddVouchModal({ initialPhone = '', currentUser, onClose, onSuccess }) {
+  const [phone, setPhone] = useState(initialPhone);
+  const [dealType, setDealType] = useState('Marketplace Trade');
+  const [note, setNote] = useState('');
+  const [error, setError] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setError('');
+    const res = addVouch({
+      rawTargetPhone: phone,
+      vouchedBy: currentUser.phone,
+      dealType,
+      note,
+    });
+    if (!res.ok) {
+      setError(res.error);
+      return;
+    }
+    onSuccess(res.vouch.targetPhone);
+  };
+
+  return (
+    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Add Vouch">
+      <div className="modal-card">
+        <div className="modal-head">
+          <div className="modal-title">
+            <Handshake size={20} style={{ color: 'var(--success)' }} />
+            <span>Add Vouch</span>
+          </div>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={onClose} aria-label="Close">
+            <X size={18} />
+          </button>
+        </div>
+
+        {error && (
+          <div className="alert alert-danger">
+            <AlertCircle size={17} style={{ flexShrink: 0 }} />
+            <span>{error}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label className="form-label" htmlFor="vouch-phone">
+              Phone Number to Vouch For
+            </label>
+            <input
+              id="vouch-phone"
+              type="tel"
+              className="input-field mono"
+              placeholder="+15552223344"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label className="form-label" htmlFor="vouch-deal-type">
+              Deal Type
+            </label>
+            <select
+              id="vouch-deal-type"
+              className="select-field"
+              value={dealType}
+              onChange={(e) => setDealType(e.target.value)}
+            >
+              <option value="Marketplace Trade">Marketplace Trade</option>
+              <option value="Freelance Service">Freelance Service</option>
+              <option value="P2P Exchange">P2P Exchange</option>
+              <option value="Rental / Booking">Rental / Booking</option>
+              <option value="Other Deal">Other Deal</option>
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label className="form-label" htmlFor="vouch-note">
+              Vouch Note
+            </label>
+            <textarea
+              id="vouch-note"
+              className="textarea-field"
+              placeholder="Share why you vouch for this person (e.g. Paid promptly, delivered as described)..."
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+            />
+          </div>
+
+          <div className="modal-actions">
+            <button type="button" className="btn btn-secondary" onClick={onClose}>
+              Cancel
+            </button>
+            <button type="submit" className="btn btn-success">
+              <Handshake size={16} />
+              Submit Vouch
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
+
+export function ReportScammerModal({ initialPhone = '', currentUser, onClose, onSuccess }) {
+  const [phone, setPhone] = useState(initialPhone);
+  const [category, setCategory] = useState('Payment Fraud');
+  const [note, setNote] = useState('');
+  const [error, setError] = useState('');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setError('');
+    const res = addScammerReport({
+      rawPhone: phone,
+      reportedBy: currentUser.phone,
+      category,
+      note,
+    });
+    if (!res.ok) {
+      setError(res.error);
+      return;
+    }
+    onSuccess(res.phone);
+  };
+
+  return (
+    <div className="modal-backdrop" role="dialog" aria-modal="true" aria-label="Report Scammer">
+      <div className="modal-card">
+        <div className="modal-head">
+          <div className="modal-title">
+            <ShieldAlert size={20} style={{ color: 'var(--danger)' }} />
+            <span>Report Scammer</span>
+          </div>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={onClose} aria-label="Close">
+            <X size={18} />
+          </button>
+        </div>
+
+        {error && (
+          <div className="alert alert-danger">
+            <AlertCircle size={17} style={{ flexShrink: 0 }} />
+            <span>{error}</span>
+          </div>
+        )}
+
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label className="form-label" htmlFor="scam-phone">
+              Scammer Phone Number
+            </label>
+            <input
+              id="scam-phone"
+              type="tel"
+              className="input-field mono"
+              placeholder="+15559990001"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="form-group">
+            <label className="form-label" htmlFor="scam-category">
+              Scam Category
+            </label>
+            <select
+              id="scam-category"
+              className="select-field"
+              value={category}
+              onChange={(e) => setCategory(e.target.value)}
+            >
+              <option value="Payment Fraud">Payment Fraud</option>
+              <option value="Fake Listing">Fake Listing</option>
+              <option value="Impersonation">Impersonation</option>
+              <option value="Phishing / OTP">Phishing / OTP</option>
+              <option value="Other Fraud">Other Fraud</option>
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label className="form-label" htmlFor="scam-note">
+              Incident Details
+            </label>
+            <textarea
+              id="scam-note"
+              className="textarea-field"
+              placeholder="Describe what happened so others can stay safe..."
+              value={note}
+              onChange={(e) => setNote(e.target.value)}
+              required
+            />
+          </div>
+
+          <div className="modal-actions">
+            <button type="button" className="btn btn-secondary" onClick={onClose}>
+              Cancel
+            </button>
+            <button type="submit" className="btn btn-danger">
+              <ShieldAlert size={16} />
+              Add to Scammer List
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
