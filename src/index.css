@@ -1013,10 +1013,9 @@ select {
 
 .split-flap-wrap {
   margin-bottom: 16px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: rgba(5, 8, 15, 0.72);
-  border: 1px solid var(--border);
+  padding: 0;
+  background: transparent;
+  border: none;
   overflow-x: auto;
   max-width: 100%;
 }

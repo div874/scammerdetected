@@ -167,9 +167,9 @@ export default function SearchSection({
                     ? '#6ee7b7'
                     : '#93c5fd'
               }
-              fontSize={22}
-              tileRadius={6}
-              gap={4}
+              fontSize={27}
+              tileRadius={7}
+              gap={5}
               padTo={17}
               align="left"
               glare={0.35}
