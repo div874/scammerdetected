@@ -30,6 +30,7 @@ import VouchesView from './components/VouchesView';
 import AdminPage from './components/AdminPage';
 import { AddVouchModal, ReportScammerModal } from './components/ActionModals';
 import { TopAnnouncementBanner, SquareAdBox } from './components/AnnouncementAdBox';
+import MagicRings from './components/MagicRings';
 
 export default function App() {
   const [user, setUser] = useState(() => {
@@ -113,6 +114,20 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      <div className="magic-rings-bg" aria-hidden="true">
+        <MagicRings
+          color="#A855F7"
+          colorTwo="#6366F1"
+          motion="pulse"
+          ringCount={6}
+          speed={1}
+          lineThickness={2}
+          glow={1}
+          opacity={0.42}
+          hoverScale={1.2}
+          clickBurst={true}
+        />
+      </div>
       <header className="topbar">
         <div className="topbar-inner">
           <div className="topbar-brand">
