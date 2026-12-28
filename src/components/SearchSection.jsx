@@ -39,14 +39,6 @@ export default function SearchSection({
     onSearch(searchQuery);
   };
 
-  const handleQuickSample = (samplePhone) => {
-    setSearchQuery(samplePhone);
-    setShowVouches(false);
-    setShowDealDoneForm(false);
-    setVouchFeedback(null);
-    onSearch(samplePhone);
-  };
-
   const userAlreadyVouched =
     searchResult?.vouches?.some((v) => v.vouchedBy === currentUser.phone) ?? false;
 
@@ -107,31 +99,6 @@ export default function SearchSection({
             Search
           </button>
         </form>
-
-        <div className="search-chips">
-          <span className="chip-label">Try sample:</span>
-          <button
-            type="button"
-            className="chip mono"
-            onClick={() => handleQuickSample('+15559990001')}
-          >
-            +15559990001 (Scammer)
-          </button>
-          <button
-            type="button"
-            className="chip mono"
-            onClick={() => handleQuickSample('+15552223344')}
-          >
-            +15552223344 (Vouched)
-          </button>
-          <button
-            type="button"
-            className="chip mono"
-            onClick={() => handleQuickSample('+15557778899')}
-          >
-            +15557778899 (Clean)
-          </button>
-        </div>
       </section>
 
       {searchResult && (
