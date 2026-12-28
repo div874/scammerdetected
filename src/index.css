@@ -1011,3 +1011,13 @@ select {
   font-weight: 700;
   margin-bottom: 14px;
 }
+
+.split-flap-wrap {
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(5, 8, 15, 0.72);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  max-width: 100%;
+}

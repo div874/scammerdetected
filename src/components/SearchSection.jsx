@@ -11,6 +11,7 @@ import {
   Flag,
 } from 'lucide-react';
 import { addVouch, formatPhoneDisplay } from '../data/store';
+import SplitFlapText from './SplitFlapText';
 
 export default function SearchSection({
   currentUser,
@@ -138,6 +139,46 @@ export default function SearchSection({
           className={`result-card ${searchResult.isScammer ? 'scammer' : 'clean'}`}
           aria-live="polite"
         >
+          <div className="split-flap-wrap">
+            <SplitFlapText
+              key={`${searchResult.phone}-${searchResult.isScammer}-${searchResult.vouchCount}`}
+              text={
+                searchResult.isScammer
+                  ? 'POTENTIAL SCAMMER'
+                  : searchResult.vouchCount > 0
+                    ? 'LEGIT / VOUCHED'
+                    : 'NO REPORTS FOUND'
+              }
+              flipDuration={0.09}
+              stagger={0.04}
+              flipsPerChar={6}
+              charset="alphanumeric"
+              tileColor={
+                searchResult.isScammer
+                  ? '#450a0a'
+                  : searchResult.vouchCount > 0
+                    ? '#064e3b'
+                    : '#111827'
+              }
+              textColor={
+                searchResult.isScammer
+                  ? '#fca5a5'
+                  : searchResult.vouchCount > 0
+                    ? '#6ee7b7'
+                    : '#93c5fd'
+              }
+              fontSize={22}
+              tileRadius={6}
+              gap={4}
+              padTo={17}
+              align="left"
+              glare={0.35}
+              depth={0.6}
+              intro={true}
+              loop={false}
+            />
+          </div>
+
           <div className="result-header">
             <div>
               {searchResult.isScammer ? (
