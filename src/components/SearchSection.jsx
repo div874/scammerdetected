@@ -24,6 +24,9 @@ export default function SearchSection({
   const [showVouches, setShowVouches] = useState(false);
   const [showDealDoneForm, setShowDealDoneForm] = useState(false);
   const [dealType, setDealType] = useState('Marketplace Trade');
+  const [dealSource, setDealSource] = useState('WhatsApp Group');
+  const [paymentMethod, setPaymentMethod] = useState('UPI');
+  const [whatsappGroup, setWhatsappGroup] = useState('');
   const [dealNote, setDealNote] = useState('');
   const [vouchFeedback, setVouchFeedback] = useState(null);
 
@@ -54,6 +57,9 @@ export default function SearchSection({
       rawTargetPhone: searchResult.phone,
       vouchedBy: currentUser.phone,
       dealType,
+      dealSource,
+      paymentMethod,
+      whatsappGroup,
       note: dealNote,
     });
 
@@ -67,6 +73,7 @@ export default function SearchSection({
       text: `Vouch added! You are now counted among the people vouching for ${searchResult.phone}.`,
     });
     setDealNote('');
+    setWhatsappGroup('');
     setShowDealDoneForm(false);
     setShowVouches(true);
     onRefreshSearch(searchResult.phone);
@@ -219,19 +226,74 @@ export default function SearchSection({
             <form className="deal-done-box" onSubmit={handleConfirmDealDone}>
               <h4>Deal Done — Add your vouch for {searchResult.phone}</h4>
               <div className="deal-done-grid">
-                <select
-                  className="select-field"
-                  value={dealType}
-                  onChange={(e) => setDealType(e.target.value)}
-                  aria-label="Deal type"
-                >
-                  <option value="Marketplace Trade">Marketplace Trade</option>
-                  <option value="Freelance Service">Freelance Service</option>
-                  <option value="P2P Exchange">P2P Exchange</option>
-                  <option value="Rental / Booking">Rental / Booking</option>
-                  <option value="Other Deal">Other Deal</option>
-                </select>
+                <div>
+                  <label className="form-label" htmlFor="dd-type">Deal Type</label>
+                  <select
+                    id="dd-type"
+                    className="select-field"
+                    value={dealType}
+                    onChange={(e) => setDealType(e.target.value)}
+                  >
+                    <option value="Marketplace Trade">Marketplace Trade</option>
+                    <option value="Freelance Service">Freelance Service</option>
+                    <option value="P2P Exchange">P2P Exchange</option>
+                    <option value="Rental / Booking">Rental / Booking</option>
+                    <option value="Other Deal">Other Deal</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="form-label" htmlFor="dd-source">Source of Deal</label>
+                  <select
+                    id="dd-source"
+                    className="select-field"
+                    value={dealSource}
+                    onChange={(e) => setDealSource(e.target.value)}
+                  >
+                    <option value="WhatsApp Group">WhatsApp Group</option>
+                    <option value="Telegram">Telegram</option>
+                    <option value="Facebook Marketplace">Facebook Marketplace</option>
+                    <option value="Instagram">Instagram</option>
+                    <option value="Direct / Referral">Direct / Referral</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="form-label" htmlFor="dd-payment">Method of Payment</label>
+                  <select
+                    id="dd-payment"
+                    className="select-field"
+                    value={paymentMethod}
+                    onChange={(e) => setPaymentMethod(e.target.value)}
+                  >
+                    <option value="UPI">UPI</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="Cash">Cash</option>
+                    <option value="PayPal">PayPal</option>
+                    <option value="Crypto">Crypto</option>
+                    <option value="Card">Card</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label className="form-label" htmlFor="dd-wa-group">WhatsApp Group Name</label>
+                  <input
+                    id="dd-wa-group"
+                    type="text"
+                    className="input-field"
+                    placeholder="e.g. Verified Deals Group"
+                    value={whatsappGroup}
+                    onChange={(e) => setWhatsappGroup(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="form-group" style={{ marginBottom: 12 }}>
+                <label className="form-label" htmlFor="dd-note">Additional Note</label>
                 <input
+                  id="dd-note"
                   type="text"
                   className="input-field"
                   placeholder="Optional note (e.g. Fast payment, smooth deal)"
@@ -239,6 +301,7 @@ export default function SearchSection({
                   onChange={(e) => setDealNote(e.target.value)}
                 />
               </div>
+
               <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end' }}>
                 <button
                   type="button"
@@ -309,7 +372,16 @@ export default function SearchSection({
                 searchResult.vouches.map((v) => (
                   <div key={v.id} className="vouch-item">
                     <div className="item-top">
-                      <span className="tag success">{v.dealType}</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                        <span className="tag success">{v.dealType}</span>
+                        {v.dealSource && <span className="tag">{v.dealSource}</span>}
+                        {v.paymentMethod && <span className="tag">{v.paymentMethod}</span>}
+                        {v.whatsappGroup && (
+                          <span className="tag" style={{ borderColor: 'rgba(16, 185, 129, 0.35)', color: '#a7f3d0' }}>
+                            WA: {v.whatsappGroup}
+                          </span>
+                        )}
+                      </div>
                       <span className="item-meta">
                         Vouched by <span className="mono">{v.vouchedBy}</span> •{' '}
                         {new Date(v.createdAt).toLocaleDateString()}

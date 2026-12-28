@@ -30,6 +30,9 @@ export default function VouchesView({ vouches, onOpenAddVouch, onQuickSearch }) 
           (i) =>
             i.note.toLowerCase().includes(q) ||
             i.dealType.toLowerCase().includes(q) ||
+            (i.dealSource || '').toLowerCase().includes(q) ||
+            (i.paymentMethod || '').toLowerCase().includes(q) ||
+            (i.whatsappGroup || '').toLowerCase().includes(q) ||
             i.vouchedBy.toLowerCase().includes(q)
         )
     );
@@ -100,7 +103,16 @@ export default function VouchesView({ vouches, onOpenAddVouch, onQuickSearch }) 
                 {group.items.map((v) => (
                   <div key={v.id} className="vouch-item">
                     <div className="item-top">
-                      <span className="tag">{v.dealType}</span>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
+                        <span className="tag success">{v.dealType}</span>
+                        {v.dealSource && <span className="tag">{v.dealSource}</span>}
+                        {v.paymentMethod && <span className="tag">{v.paymentMethod}</span>}
+                        {v.whatsappGroup && (
+                          <span className="tag" style={{ borderColor: 'rgba(16, 185, 129, 0.35)', color: '#a7f3d0' }}>
+                            WA: {v.whatsappGroup}
+                          </span>
+                        )}
+                      </div>
                       <span className="item-meta">
                         Vouched by <span className="mono">{v.vouchedBy}</span> •{' '}
                         {new Date(v.createdAt).toLocaleDateString()}

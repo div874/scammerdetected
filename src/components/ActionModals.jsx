@@ -5,6 +5,9 @@ import { addScammerReport, addVouch } from '../data/store';
 export function AddVouchModal({ initialPhone = '', currentUser, onClose, onSuccess }) {
   const [phone, setPhone] = useState(initialPhone);
   const [dealType, setDealType] = useState('Marketplace Trade');
+  const [dealSource, setDealSource] = useState('WhatsApp Group');
+  const [paymentMethod, setPaymentMethod] = useState('UPI');
+  const [whatsappGroup, setWhatsappGroup] = useState('');
   const [note, setNote] = useState('');
   const [error, setError] = useState('');
 
@@ -15,6 +18,9 @@ export function AddVouchModal({ initialPhone = '', currentUser, onClose, onSucce
       rawTargetPhone: phone,
       vouchedBy: currentUser.phone,
       dealType,
+      dealSource,
+      paymentMethod,
+      whatsappGroup,
       note,
     });
     if (!res.ok) {
@@ -76,6 +82,61 @@ export function AddVouchModal({ initialPhone = '', currentUser, onClose, onSucce
               <option value="Rental / Booking">Rental / Booking</option>
               <option value="Other Deal">Other Deal</option>
             </select>
+          </div>
+
+          <div className="deal-done-grid" style={{ marginBottom: 16 }}>
+            <div>
+              <label className="form-label" htmlFor="vouch-deal-source">
+                Source of Deal
+              </label>
+              <select
+                id="vouch-deal-source"
+                className="select-field"
+                value={dealSource}
+                onChange={(e) => setDealSource(e.target.value)}
+              >
+                <option value="WhatsApp Group">WhatsApp Group</option>
+                <option value="Telegram">Telegram</option>
+                <option value="Facebook Marketplace">Facebook Marketplace</option>
+                <option value="Instagram">Instagram</option>
+                <option value="Direct / Referral">Direct / Referral</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="form-label" htmlFor="vouch-payment">
+                Method of Payment
+              </label>
+              <select
+                id="vouch-payment"
+                className="select-field"
+                value={paymentMethod}
+                onChange={(e) => setPaymentMethod(e.target.value)}
+              >
+                <option value="UPI">UPI</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cash">Cash</option>
+                <option value="PayPal">PayPal</option>
+                <option value="Crypto">Crypto</option>
+                <option value="Card">Card</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div className="form-group">
+            <label className="form-label" htmlFor="vouch-wa-group">
+              WhatsApp Group Name
+            </label>
+            <input
+              id="vouch-wa-group"
+              type="text"
+              className="input-field"
+              placeholder="e.g. Verified Deals Group"
+              value={whatsappGroup}
+              onChange={(e) => setWhatsappGroup(e.target.value)}
+            />
           </div>
 
           <div className="form-group">

@@ -83,6 +83,9 @@ const DEFAULT_VOUCHES = [
     targetPhone: '+15552223344',
     vouchedBy: '+15550105566',
     dealType: 'Marketplace Trade',
+    dealSource: 'WhatsApp Group',
+    paymentMethod: 'UPI',
+    whatsappGroup: 'Verified Gadgets Hub',
     note: 'Smooth local pickup, paid on time.',
     createdAt: '2026-12-15T11:30:00Z',
   },
@@ -91,6 +94,9 @@ const DEFAULT_VOUCHES = [
     targetPhone: '+15552223344',
     vouchedBy: '+15550107788',
     dealType: 'Freelance Service',
+    dealSource: 'Telegram',
+    paymentMethod: 'Bank Transfer',
+    whatsappGroup: '',
     note: 'Delivered design work as promised. Reliable contact.',
     createdAt: '2026-12-20T16:05:00Z',
   },
@@ -99,6 +105,9 @@ const DEFAULT_VOUCHES = [
     targetPhone: '+15554445566',
     vouchedBy: '+15550109900',
     dealType: 'P2P Exchange',
+    dealSource: 'WhatsApp Group',
+    paymentMethod: 'Cash',
+    whatsappGroup: 'City P2P Traders',
     note: 'Fast and transparent transaction.',
     createdAt: '2026-12-25T13:10:00Z',
   },
@@ -329,7 +338,15 @@ export function addScammerReport({ rawPhone, reportedBy, category, note }) {
   return { ok: true, phone };
 }
 
-export function addVouch({ rawTargetPhone, vouchedBy, dealType, note }) {
+export function addVouch({
+  rawTargetPhone,
+  vouchedBy,
+  dealType,
+  dealSource,
+  paymentMethod,
+  whatsappGroup,
+  note,
+}) {
   ensureSeedData();
   const targetPhone = normalizePhone(rawTargetPhone);
   const voucherPhone = normalizePhone(vouchedBy);
@@ -355,6 +372,9 @@ export function addVouch({ rawTargetPhone, vouchedBy, dealType, note }) {
     targetPhone,
     vouchedBy: voucherPhone,
     dealType: dealType || 'Deal Done',
+    dealSource: dealSource || 'WhatsApp Group',
+    paymentMethod: paymentMethod || 'UPI',
+    whatsappGroup: whatsappGroup?.trim() || '',
     note: note?.trim() || 'Deal completed smoothly. Vouched!',
     createdAt: new Date().toISOString(),
   };
