@@ -2368,13 +2368,1147 @@ export const DEFAULT_SCAMMERS = [
   {
     "id": "scam-170",
     "phone": "+918863010072",
-    "name": "Reported Scammer",
+    "name": "Vishal Verma Scammer",
     "reports": [
       {
         "id": "rep-170",
         "reportedBy": "Community List",
         "category": "Ticket / Deal Fraud",
         "note": "Flagged in community scammer list.",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-171",
+    "phone": "+918447436388",
+    "name": "Amit Scammer",
+    "reports": [
+      {
+        "id": "rep-171",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Amit Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-172",
+    "phone": "+917798242163",
+    "name": "Amit Jain Scammer",
+    "reports": [
+      {
+        "id": "rep-172",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Amit Jain Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-173",
+    "phone": "+918667236134",
+    "name": "Kenneth Amolik scammer tix",
+    "reports": [
+      {
+        "id": "rep-173",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Kenneth Amolik scammer tix",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-174",
+    "phone": "+917600904477",
+    "name": "TICKET ARENA Scammer",
+    "reports": [
+      {
+        "id": "rep-174",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "TICKET ARENA Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-175",
+    "phone": "+917988987979",
+    "name": "Aditya Kapoor Big Scammer",
+    "reports": [
+      {
+        "id": "rep-175",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Aditya Kapoor Big Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-176",
+    "phone": "+917977291779",
+    "name": "Harsh Agarwal Big Scammer",
+    "reports": [
+      {
+        "id": "rep-176",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Premium Watches — Harsh Agarwal Big Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-177",
+    "phone": "+919351462434",
+    "name": "ji Bhikarchot Scammer",
+    "reports": [
+      {
+        "id": "rep-177",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "ji Bhikarchot Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-178",
+    "phone": "+917498000769",
+    "name": "Fake Oayment Ss Scammer",
+    "reports": [
+      {
+        "id": "rep-178",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Fake Oayment Ss Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-179",
+    "phone": "+918282945707",
+    "name": "Scammer Flight",
+    "reports": [
+      {
+        "id": "rep-179",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Scammer Flight",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-180",
+    "phone": "+919356138833",
+    "name": "Bhinoy Gawani Scammer",
+    "reports": [
+      {
+        "id": "rep-180",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Bhinoy Gawani Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-181",
+    "phone": "+918085185152",
+    "name": "Scammer Girl",
+    "reports": [
+      {
+        "id": "rep-181",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Scammer Girl",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-182",
+    "phone": "+919182709275",
+    "name": "Scammer Jammer",
+    "reports": [
+      {
+        "id": "rep-182",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Scammer Jammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-183",
+    "phone": "+919987102639",
+    "name": "Lakky Scammer",
+    "reports": [
+      {
+        "id": "rep-183",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Lakky Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-184",
+    "phone": "+919284177704",
+    "name": "Harshh Nagpur Scammer",
+    "reports": [
+      {
+        "id": "rep-184",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Harshh Nagpur Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-185",
+    "phone": "+919833031135",
+    "name": "Lakky Prolly Scammer",
+    "reports": [
+      {
+        "id": "rep-185",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Lakky Prolly Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-186",
+    "phone": "+919859452131",
+    "name": "Vinay Patel Scammer",
+    "reports": [
+      {
+        "id": "rep-186",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Vinay Patel Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-187",
+    "phone": "+917870435835",
+    "name": "Scammer Police Tipper",
+    "reports": [
+      {
+        "id": "rep-187",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Scammer Police Tipper",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-188",
+    "phone": "+919082501628",
+    "name": "R Scammer",
+    "reports": [
+      {
+        "id": "rep-188",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "LIVE FIESTA ENTERTAINMENT — R Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-189",
+    "phone": "+917024769732",
+    "name": "$ Scammer",
+    "reports": [
+      {
+        "id": "rep-189",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Travelock — $ Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-190",
+    "phone": "+14156787200",
+    "name": "Scammer",
+    "reports": [
+      {
+        "id": "rep-190",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-191",
+    "phone": "+14372680099",
+    "name": "Reported Scammer",
+    "reports": [
+      {
+        "id": "rep-191",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Flagged in community scammer list.",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-192",
+    "phone": "+917020114804",
+    "name": "Scammer 8000",
+    "reports": [
+      {
+        "id": "rep-192",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Scammer 8000",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-193",
+    "phone": "+918369959410",
+    "name": "aasshh Scammer",
+    "reports": [
+      {
+        "id": "rep-193",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "aasshh Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-194",
+    "phone": "+919833382213",
+    "name": "Scammer Added Him",
+    "reports": [
+      {
+        "id": "rep-194",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Zs — Scammer Added Him",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-195",
+    "phone": "+919416367503",
+    "name": "Aditya Aggarwal Scammer",
+    "reports": [
+      {
+        "id": "rep-195",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Aditya Aggarwal Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-196",
+    "phone": "+918177856409",
+    "name": "Scammer Agency",
+    "reports": [
+      {
+        "id": "rep-196",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Aditya Aggarwal — Scammer Agency",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-197",
+    "phone": "+919282612761",
+    "name": "Aman Jain Scammer",
+    "reports": [
+      {
+        "id": "rep-197",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Aman Jain Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-198",
+    "phone": "+918375843343",
+    "name": "Amrit Verma Scammer",
+    "reports": [
+      {
+        "id": "rep-198",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Amrit Verma Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-199",
+    "phone": "+917577076501",
+    "name": "Rishabh Thakkar Scammer",
+    "reports": [
+      {
+        "id": "rep-199",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Rishabh Thakkar Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-200",
+    "phone": "+918319460369",
+    "name": "urvish Scammer Paaji",
+    "reports": [
+      {
+        "id": "rep-200",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "urvish Scammer Paaji",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-201",
+    "phone": "+917382606908",
+    "name": "vicky Scammer",
+    "reports": [
+      {
+        "id": "rep-201",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "urvish — vicky Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-202",
+    "phone": "+917774880058",
+    "name": "Varun Valani Scammer",
+    "reports": [
+      {
+        "id": "rep-202",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Varun Valani Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-203",
+    "phone": "+919321667516",
+    "name": "Umang Yadav Scammer",
+    "reports": [
+      {
+        "id": "rep-203",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Umang Yadav Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-204",
+    "phone": "+919167050062",
+    "name": "tcs Scammer",
+    "reports": [
+      {
+        "id": "rep-204",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "tcs Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-205",
+    "phone": "+919800139541",
+    "name": "SUNNY BHAI Tatkal Scammer",
+    "reports": [
+      {
+        "id": "rep-205",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "JS — SUNNY BHAI Tatkal Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-206",
+    "phone": "+917977950646",
+    "name": "Harsh Sudi Scammer",
+    "reports": [
+      {
+        "id": "rep-206",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Harsh Sudi Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-207",
+    "phone": "+917998991984",
+    "name": "Gurdas Singh Scammer",
+    "reports": [
+      {
+        "id": "rep-207",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Gurdas Singh Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-208",
+    "phone": "+918100363213",
+    "name": "pratham sidhiwala Scammer",
+    "reports": [
+      {
+        "id": "rep-208",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "pratham sidhiwala Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-209",
+    "phone": "+919987234067",
+    "name": "Vishnu Shetty Scammer",
+    "reports": [
+      {
+        "id": "rep-209",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Vishnu Shetty Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-210",
+    "phone": "+919920094268",
+    "name": "Hiten Shamdasani Scammer",
+    "reports": [
+      {
+        "id": "rep-210",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "paru — ticket — Hiten Shamdasani Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-211",
+    "phone": "+918160537600",
+    "name": "Chirag Shah Police Ahmedabad Scammer",
+    "reports": [
+      {
+        "id": "rep-211",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Chirag Shah Police Ahmedabad Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-212",
+    "phone": "+919920128797",
+    "name": "Scammerrr",
+    "reports": [
+      {
+        "id": "rep-212",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Scammerrr",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-213",
+    "phone": "+918017613495",
+    "name": "Scammerfraud",
+    "reports": [
+      {
+        "id": "rep-213",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Scammerfraud",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-214",
+    "phone": "+919619237169",
+    "name": "xyz Scammer",
+    "reports": [
+      {
+        "id": "rep-214",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "-mrk — xyz Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-215",
+    "phone": "+919820756432",
+    "name": "Umang Yadav Scammer",
+    "reports": [
+      {
+        "id": "rep-215",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Umang Yadav Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-216",
+    "phone": "+919508205192",
+    "name": "Scammer Trsut",
+    "reports": [
+      {
+        "id": "rep-216",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Scammer Trsut",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-217",
+    "phone": "+917984787620",
+    "name": "TCS CL Might Be Scammer",
+    "reports": [
+      {
+        "id": "rep-217",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "TCS CL Might Be Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-218",
+    "phone": "+917977599380",
+    "name": "SS Scammer",
+    "reports": [
+      {
+        "id": "rep-218",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "SS Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-219",
+    "phone": "+447380184652",
+    "name": "Sp Micheal Scammer",
+    "reports": [
+      {
+        "id": "rep-219",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Sp Micheal Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-220",
+    "phone": "+918910073824",
+    "name": "sandip Scammer",
+    "reports": [
+      {
+        "id": "rep-220",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "sandip Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-221",
+    "phone": "+917977663967",
+    "name": "Scammer Rupali",
+    "reports": [
+      {
+        "id": "rep-221",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Scammer Rupali",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-222",
+    "phone": "+919406216759",
+    "name": "Rishabh Scammer",
+    "reports": [
+      {
+        "id": "rep-222",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Rishabh Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-223",
+    "phone": "+919404805676",
+    "name": "RAVINDER SINGH Scammer",
+    "reports": [
+      {
+        "id": "rep-223",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "RAVINDER SINGH Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-224",
+    "phone": "+918452891403",
+    "name": "Rathod Scammer",
+    "reports": [
+      {
+        "id": "rep-224",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Rathod Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-225",
+    "phone": "+917321034582",
+    "name": "Rahul Scammer",
+    "reports": [
+      {
+        "id": "rep-225",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Rahul Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-226",
+    "phone": "+918380084262",
+    "name": "Abhishek Scammer Prolly",
+    "reports": [
+      {
+        "id": "rep-226",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Abhishek Scammer Prolly",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-227",
+    "phone": "+917415802150",
+    "name": "Paxton Scammer",
+    "reports": [
+      {
+        "id": "rep-227",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Paxton Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-228",
+    "phone": "+919825727880",
+    "name": "Palak Scammer",
+    "reports": [
+      {
+        "id": "rep-228",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "ಬ್ರಾಟ್ ಕನ್ನಡಿಗ — Palak Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-229",
+    "phone": "+919892627036",
+    "name": "nimishasail Scammer",
+    "reports": [
+      {
+        "id": "rep-229",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "nimishasail Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-230",
+    "phone": "+917021243252",
+    "name": "Scammer MI",
+    "reports": [
+      {
+        "id": "rep-230",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Mridul Joshi — Scammer MI",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-231",
+    "phone": "+17829000623",
+    "name": "Mihir Scammer",
+    "reports": [
+      {
+        "id": "rep-231",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Mihir Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-232",
+    "phone": "+917900166622",
+    "name": "Mohit Scammer Mehboob",
+    "reports": [
+      {
+        "id": "rep-232",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Mohit Scammer Mehboob",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-233",
+    "phone": "+919954062808",
+    "name": "Scammer May Be Admin",
+    "reports": [
+      {
+        "id": "rep-233",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Chemkart India Ltd. — Discover End-To-End ingredient Solutions with Chemkart. — Scammer May Be Admin",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-234",
+    "phone": "+918252993071",
+    "name": "Scammer Lamba",
+    "reports": [
+      {
+        "id": "rep-234",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Scammer Lamba",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-235",
+    "phone": "+918976987877",
+    "name": "Scammer Mansi",
+    "reports": [
+      {
+        "id": "rep-235",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Scammer Mansi",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-236",
+    "phone": "+919164005939",
+    "name": "kunal shah Scammer",
+    "reports": [
+      {
+        "id": "rep-236",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "kunal shah Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-237",
+    "phone": "+918130548537",
+    "name": "Kevin Scammer",
+    "reports": [
+      {
+        "id": "rep-237",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "hi — Kevin Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-238",
+    "phone": "+919175970378",
+    "name": "karanrohra45 Scammer",
+    "reports": [
+      {
+        "id": "rep-238",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "karanrohra45 Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-239",
+    "phone": "+918368205845",
+    "name": "Karan Jain Scammer",
+    "reports": [
+      {
+        "id": "rep-239",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Karan Jain Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-240",
+    "phone": "+918200613603",
+    "name": "Husii Scammer",
+    "reports": [
+      {
+        "id": "rep-240",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Husii Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-241",
+    "phone": "+918107239215",
+    "name": "Hritik Scammer",
+    "reports": [
+      {
+        "id": "rep-241",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Hritik Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-242",
+    "phone": "+918688550811",
+    "name": "hmmm Scammer",
+    "reports": [
+      {
+        "id": "rep-242",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "hmmm Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-243",
+    "phone": "+918481064137",
+    "name": "Scammer Hand",
+    "reports": [
+      {
+        "id": "rep-243",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Scammer Hand",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-244",
+    "phone": "+918240113053",
+    "name": "Argentina Scammer",
+    "reports": [
+      {
+        "id": "rep-244",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Argentina Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-245",
+    "phone": "+918356802335",
+    "name": "Scammer Bhadwa",
+    "reports": [
+      {
+        "id": "rep-245",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Scammer Bhadwa",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-246",
+    "phone": "+919080743942",
+    "name": "Charan Scammer",
+    "reports": [
+      {
+        "id": "rep-246",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Charan Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-247",
+    "phone": "+917857063262",
+    "name": "Rohit Scammer Danger",
+    "reports": [
+      {
+        "id": "rep-247",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Rohit Scammer Danger",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-248",
+    "phone": "+918390041727",
+    "name": "Dhirj Scammer",
+    "reports": [
+      {
+        "id": "rep-248",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Rohit — Dhirj Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-249",
+    "phone": "+918779867379",
+    "name": "Scammer Fake Tickets",
+    "reports": [
+      {
+        "id": "rep-249",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Scammer Fake Tickets",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-250",
+    "phone": "+917439393240",
+    "name": "Disha Scammer",
+    "reports": [
+      {
+        "id": "rep-250",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Disha Scammer",
+        "createdAt": "2026-12-28T00:00:00Z"
+      }
+    ]
+  },
+  {
+    "id": "scam-251",
+    "phone": "+919423547470",
+    "name": "Scammer H",
+    "reports": [
+      {
+        "id": "rep-251",
+        "reportedBy": "Community List",
+        "category": "Ticket / Deal Fraud",
+        "note": "Scammer H",
         "createdAt": "2026-12-28T00:00:00Z"
       }
     ]

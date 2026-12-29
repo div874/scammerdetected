@@ -1,9 +1,7 @@
 import { useState, useEffect } from 'react';
 import {
   Home,
-  Search,
   Users,
-  PlusCircle,
   ShieldAlert,
   User,
   CheckCircle2,
@@ -159,7 +157,7 @@ export default function App() {
           <nav className="nav-tabs" aria-label="Main navigation">
             <button
               type="button"
-              className={`nav-tab ${activeTab === 'search' && !searchResult ? 'active' : ''}`}
+              className={`nav-tab ${activeTab === 'search' ? 'active' : ''}`}
               onClick={() => {
                 setActiveTab('search');
                 setSearchResult(null);
@@ -168,14 +166,6 @@ export default function App() {
             >
               <Home size={15} />
               Home
-            </button>
-            <button
-              type="button"
-              className={`nav-tab ${activeTab === 'search' && searchResult ? 'active' : ''}`}
-              onClick={() => setActiveTab('search')}
-            >
-              <Search size={15} />
-              Search
             </button>
             <button
               type="button"
@@ -190,20 +180,6 @@ export default function App() {
             >
               <Users size={15} />
               View Vouches{user ? ` (${userVouchesCount})` : ''}
-            </button>
-            <button
-              type="button"
-              className="nav-tab"
-              onClick={() => {
-                if (!user) {
-                  setShowLoginModal(true);
-                  return;
-                }
-                setVouchModalPhone(searchResult?.phone || '');
-              }}
-            >
-              <PlusCircle size={15} style={{ color: 'var(--success)' }} />
-              Add Vouches
             </button>
             <button
               type="button"
